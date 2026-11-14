@@ -130,7 +130,7 @@ function EnquiryRow({ type, item, expanded, onToggle, onStatusChange }) {
             </div>
             <div>
               <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Email</p>
-              <a href={`mailto:${item.email}`} className="mt-1 block break-all font-bold text-white hover:text-volt" data-testid="admin-enquiry-email">{item.email}</a>
+              <a href={`mailto:${item.email}`} target="_blank" rel="noopener noreferrer" className="mt-1 block break-all font-bold text-white hover:text-volt" data-testid="admin-enquiry-email">{item.email}</a>
             </div>
             {isBooking && (
               <>

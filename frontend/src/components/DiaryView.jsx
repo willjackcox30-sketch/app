@@ -76,7 +76,16 @@ export default function DiaryView({ bookings, onStatusChange }) {
                 }`}
               >
                 {d}
-                {open > 0 && <span className="mt-0.5 rounded-full bg-electric px-1.5 text-[10px] font-bold text-white" data-testid={`diary-count-${k}`}>{open}</span>}
+                {(() => {
+                  const booked = items.filter((b) => b.status === "booked").length;
+                  const pending = items.filter((b) => b.status === "new" || b.status === "in_progress").length;
+                  return (
+                    <>
+                      {booked > 0 && <span className="mt-0.5 rounded-full bg-emerald-500 px-1.5 text-[10px] font-bold text-white" data-testid={`diary-count-${k}`}>{booked} booked</span>}
+                      {pending > 0 && <span className="mt-0.5 rounded-full border border-amber-500/70 px-1.5 text-[10px] font-bold text-amber-300" data-testid={`diary-pending-${k}`}>+{pending}</span>}
+                    </>
+                  );
+                })()}
               </button>
             );
           })}
@@ -88,11 +97,8 @@ export default function DiaryView({ bookings, onStatusChange }) {
           {selected.split("-").reverse().join("/")} - {dayBookings.length} appointment{dayBookings.length === 1 ? "" : "s"}
           <span className="ml-2 font-medium normal-case tracking-normal text-zinc-500">- tap an appointment to open it</span>
         </p>
-        <div className="mt-4 flex flex-col gap-3">
-          {dayBookings.length === 0 && (
-            <p className="text-sm text-zinc-500" data-testid="diary-empty-day">No appointments in the diary for this day.</p>
-          )}
-          {dayBookings.map((b) => {
+        {(() => {
+          const renderItem = (b) => {
             const open = openId === b.id;
             return (
               <div key={b.id} className="border border-white/10 bg-night" data-testid={`diary-item-${b.id}`}>
@@ -127,7 +133,7 @@ export default function DiaryView({ bookings, onStatusChange }) {
                 {open && (
                   <div className="border-t border-white/10 px-4 py-4 text-sm" data-testid="diary-item-detail">
                     <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Email</p>
-                    <a href={`mailto:${b.email}`} className="block break-all font-bold text-white transition-colors duration-150 hover:text-volt">{b.email}</a>
+                    <a href={`mailto:${b.email}`} target="_blank" rel="noopener noreferrer" className="block break-all font-bold text-white transition-colors duration-150 hover:text-volt">{b.email}</a>
                     <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500">Message</p>
                     <p className="mt-1 leading-relaxed text-silver">{b.message || "-"}</p>
                     <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500">Received</p>
@@ -136,8 +142,32 @@ export default function DiaryView({ bookings, onStatusChange }) {
                 )}
               </div>
             );
-          })}
-        </div>
+          };
+          const bookedList = dayBookings.filter((b) => b.status === "booked");
+          const pendingList = dayBookings.filter((b) => b.status === "new" || b.status === "in_progress");
+          return (
+            <div className="mt-4 flex flex-col gap-5">
+              {dayBookings.length === 0 && (
+                <p className="text-sm text-zinc-500" data-testid="diary-empty-day">No appointments in the diary for this day.</p>
+              )}
+              {bookedList.length > 0 && (
+                <section data-testid="diary-section-booked">
+                  <p className="mb-2 text-[10px] font-black uppercase tracking-widest text-emerald-400">Booked - confirmed</p>
+                  <div className="flex flex-col gap-3">{bookedList.map(renderItem)}</div>
+                </section>
+              )}
+              {pendingList.length > 0 && (
+                <section data-testid="diary-section-pending">
+                  <p className="mb-2 text-[10px] font-black uppercase tracking-widest text-volt">Awaiting confirmation</p>
+                  <div className="flex flex-col gap-3">{pendingList.map(renderItem)}</div>
+                </section>
+              )}
+              {dayBookings.length > 0 && bookedList.length + pendingList.length === 0 && (
+                <p className="text-sm text-zinc-500">Closed appointments stay in the enquiries list.</p>
+              )}
+            </div>
+          );
+        })()}
       </div>
     </div>
   );
