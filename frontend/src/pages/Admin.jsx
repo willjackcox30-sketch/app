@@ -249,7 +249,7 @@ export default function Admin() {
   return (
     <div className="min-h-screen bg-night font-display text-white" data-testid="admin-dashboard">
       <header className="sticky top-0 z-40 border-b border-white/10 bg-black/70 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 lg:px-8">
           <div className="flex items-center gap-3">
             <LogoMark className="h-8 w-8" />
             <div>
@@ -291,7 +291,7 @@ export default function Admin() {
           ))}
         </div>
 
-        <div className="mt-8 flex gap-2" data-testid="admin-filter-tabs">
+        <div className="mt-8 flex flex-wrap gap-2" data-testid="admin-filter-tabs">
           {[
             { key: "all", label: "All" },
             { key: "bookings", label: "Booking requests" },
