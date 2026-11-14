@@ -337,6 +337,19 @@ async def root():
     return {"message": "RevTech Autos API running", "status": "ok"}
 
 
+LIGHT_SERVICES = {"vehicle inspections"}
+
+
+def _half_day(preferred_time: str) -> str:
+    t = (preferred_time or "").lower()
+    hour = t[:2]
+    if "morning" in t or (hour.isdigit() and hour < "12"):
+        return "morning"
+    if "afternoon" in t or (hour.isdigit() and "12" <= hour <= "16"):
+        return "afternoon"
+    return "flexible"
+
+
 @api_router.post("/booking")
 async def create_booking(input: BookingCreate):
     data = input.model_dump()
@@ -344,6 +357,26 @@ async def create_booking(input: BookingCreate):
     data["id"] = "RT-" + uuid.uuid4().hex[:8].upper()
     data["status"] = "new"
     data["created_at"] = datetime.now(timezone.utc).isoformat()
+
+    half = _half_day(data["preferred_time"])
+    light = data["service"].strip().lower() in LIGHT_SERVICES
+    if not light and half in ("morning", "afternoon"):
+        capacity = int(os.environ.get("SLOT_CAPACITY", "3"))
+        heavy_in = 0
+        async for b in db.bookings.find(
+            {"preferred_date": data["preferred_date"], "status": {"$ne": "closed"}},
+            {"_id": 0, "preferred_time": 1, "service": 1},
+        ):
+            if (b.get("service") or "").strip().lower() in LIGHT_SERVICES:
+                continue
+            if _half_day(b.get("preferred_time") or "") == half:
+                heavy_in += 1
+        if heavy_in >= capacity:
+            raise HTTPException(
+                status_code=409,
+                detail=f"Our {half} is fully booked ({heavy_in} vehicles already in). Try the {('afternoon' if half == 'morning' else 'morning')}, Flexible, or call us on 07348 442302.",
+            )
+
     await db.bookings.insert_one(data)
 
     email_sent = False
@@ -386,22 +419,21 @@ async def availability(month: str = Query(..., pattern=r"^\d{4}-\d{2}$")):
     slots: dict[str, dict[str, int]] = {}
     cursor = db.bookings.find(
         {"preferred_date": {"$regex": f"^{month}", "$options": "i"}, "status": {"$ne": "closed"}},
-        {"_id": 0, "preferred_date": 1, "preferred_time": 1},
+        {"_id": 0, "preferred_date": 1, "preferred_time": 1, "service": 1},
     )
     async for b in cursor:
         d = b.get("preferred_date")
         if not d:
             continue
         counts[d] = counts.get(d, 0) + 1
-        day = slots.setdefault(d, {"morning": 0, "afternoon": 0, "flexible": 0})
-        t = (b.get("preferred_time") or "").lower()
-        hour = t[:2]
-        if "morning" in t or (hour.isdigit() and hour < "12"):
-            day["morning"] += 1
-        elif "afternoon" in t or (hour.isdigit() and "12" <= hour <= "16"):
-            day["afternoon"] += 1
-        else:
-            day["flexible"] += 1
+        day = slots.setdefault(d, {
+            "morning": {"heavy": 0, "light": 0},
+            "afternoon": {"heavy": 0, "light": 0},
+            "flexible": {"heavy": 0, "light": 0},
+        })
+        half = _half_day(b.get("preferred_time") or "")
+        kind = "light" if (b.get("service") or "").strip().lower() in LIGHT_SERVICES else "heavy"
+        day[half][kind] += 1
     return {"month": month, "capacity": capacity, "hours": hours, "counts": counts, "slots": slots}
 
 

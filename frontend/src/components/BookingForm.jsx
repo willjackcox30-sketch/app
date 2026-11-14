@@ -5,6 +5,8 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { SERVICES } from "../data/services";
 import BookingLookup from "./BookingLookup";
 
+const LIGHT_SERVICES = ["Vehicle Inspections"];
+
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const HOURS = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"];
 const MORNING = ["08:00", "09:00", "10:00", "11:00"];
@@ -69,7 +71,9 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         .then(({ data }) => {
           setBusy((data.counts || {})[v] || 0);
           setCapacity(data.capacity || 3);
-          setSlots(data.slots && data.slots[v] ? data.slots[v] : { morning: 0, afternoon: 0, flexible: 0 });
+          setSlots(data.slots && data.slots[v]
+            ? data.slots[v]
+            : { morning: { heavy: 0, light: 0 }, afternoon: { heavy: 0, light: 0 }, flexible: { heavy: 0, light: 0 } });
         })
         .catch(() => {});
     }
@@ -172,17 +176,26 @@ export default function BookingForm({ defaultService = "", dark = false }) {
           <span className={labelCls}>Preferred time slot</span>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-5" data-testid="booking-slots">
             {SLOT_DEFS.map(({ key, label, time, half }) => {
-              const count = slots ? slots[half] ?? 0 : null;
-              const full = count !== null && half !== "flexible" && count >= capacity;
-              const tight = count !== null && !full && half !== "flexible" && count === capacity - 1;
+              const isLight = LIGHT_SERVICES.includes(form.service);
+              const halfData = slots ? slots[half] || { heavy: 0, light: 0 } : null;
+              const heavy = halfData ? halfData.heavy || 0 : null;
+              const full = !isLight && heavy !== null && half !== "flexible" && heavy >= capacity;
+              const tight = !isLight && heavy !== null && !full && half !== "flexible" && heavy === capacity - 1;
               const selected = form.preferred_time === time;
               const look = full
                 ? "border-red-500/50 bg-red-500/10 text-red-300"
                 : tight
                 ? "border-amber-500/60 bg-amber-500/10 text-amber-200"
-                : count !== null
-                ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-200"
-                : "border-white/15 bg-white/5 text-smoketext";
+                : "border-emerald-500/50 bg-emerald-500/10 text-emerald-200";
+              const statusText = halfData === null
+                ? "Pick a date first"
+                : isLight
+                ? "Available - light work"
+                : full
+                ? `${half === "morning" ? "Morning" : "Afternoon"} fully booked`
+                : tight
+                ? "Last slot - filling up"
+                : "Available";
               return (
                 <button
                   key={key}
@@ -191,18 +204,12 @@ export default function BookingForm({ defaultService = "", dark = false }) {
                   onClick={() => setForm((f) => ({ ...f, preferred_time: time }))}
                   data-testid={`booking-slot-${key}`}
                   aria-pressed={selected}
-                  title={full ? "Fully booked - pick another slot or choose Flexible" : undefined}
+                  title={full ? "Fully booked for heavy work - inspections and basic work can still book in" : undefined}
                   className={`flex flex-col items-start gap-0.5 border px-4 py-3 text-left transition-colors duration-150 ${look} ${full ? "cursor-not-allowed opacity-60" : "hover:border-electric"} ${selected ? "ring-2 ring-electric" : ""}`}
                 >
                   <span className="text-sm font-bold">{label}</span>
                   <span className="text-[11px] font-bold uppercase tracking-wider" data-testid={`booking-slot-status-${key}`}>
-                    {count === null
-                      ? "Pick a date first"
-                      : full
-                      ? `${half === "morning" ? "Morning" : "Afternoon"} fully booked`
-                      : tight
-                      ? "Last slot - filling up"
-                      : "Available"}
+                    {statusText}
                   </span>
                 </button>
               );
