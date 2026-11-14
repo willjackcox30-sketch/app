@@ -6,9 +6,9 @@ import { SERVICES } from "../data/services";
 import BookingLookup from "./BookingLookup";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const HOURS = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"];
 const SLOT_DEFS = [
-  { key: "morning", label: "Morning", time: "Morning (08:00 - 12:00)" },
-  { key: "afternoon", label: "Afternoon", time: "Afternoon (12:00 - 17:00)" },
+  ...HOURS.map((h) => ({ key: h, label: h, time: h })),
   { key: "flexible", label: "Flexible", time: "Flexible" },
 ];
 
@@ -34,7 +34,7 @@ export default function BookingForm({ defaultService = "", dark = false }) {
   const [reference, setReference] = useState(null);
   const [busy, setBusy] = useState(0);
   const [slots, setSlots] = useState(null);
-  const [capacity, setCapacity] = useState(3);
+  const [capacity, setCapacity] = useState(1);
   const [showLookup, setShowLookup] = useState(false);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -67,8 +67,8 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         .get(`${API}/availability`, { params: { month: v.slice(0, 7) } })
         .then(({ data }) => {
           setBusy((data.counts || {})[v] || 0);
-          setCapacity(data.capacity || 3);
-          setSlots((data.slots || {})[v] || { morning: 0, afternoon: 0, flexible: 0 });
+          setCapacity(data.capacity || 1);
+          setSlots(data.slots && data.slots[v] ? data.slots[v] : {});
         })
         .catch(() => {});
     }
@@ -169,11 +169,11 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         )}
         <div className="sm:col-span-2">
           <span className={labelCls}>Preferred time slot</span>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3" data-testid="booking-slots">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5" data-testid="booking-slots">
             {SLOT_DEFS.map(({ key, label, time }) => {
-              const count = slots ? slots[key] || 0 : null;
+              const count = slots ? slots[key] ?? 0 : null;
               const full = count !== null && key !== "flexible" && count >= capacity;
-              const tight = count !== null && !full && key !== "flexible" && count >= capacity - 1;
+              const tight = capacity > 1 && count !== null && !full && key !== "flexible" && count === capacity - 1;
               const selected = form.preferred_time === time;
               const look = full
                 ? "border-red-500/50 bg-red-500/10 text-red-300"
