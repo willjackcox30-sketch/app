@@ -1,7 +1,9 @@
+import { SITE } from "../data/site";
+
 export default function WhatsAppFab() {
   return (
     <a
-      href="https://wa.me/447700900123?text=Hi%20RevTech%20Autos%2C%20I%27d%20like%20to%20book%20my%20car%20in."
+      href={SITE.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
       data-testid="whatsapp-fab"

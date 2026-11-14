@@ -58,6 +58,7 @@ export const autoRepairSchema = {
   name: SITE.name,
   description: SITE.description,
   url: SITE.siteUrl,
+  telephone: "+447348442302",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Stonebridge Farm, Hewish",

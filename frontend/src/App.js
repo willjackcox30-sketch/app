@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFab from "@/components/WhatsAppFab";
+import { SITE } from "@/data/site";
 import Home from "@/pages/Home";
 import ServicesIndex from "@/pages/ServicesIndex";
 import ServicePage from "@/pages/ServicePage";
@@ -56,7 +57,7 @@ class ErrorBoundary extends React.Component {
       return (
         <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-night p-8 text-center">
           <p className="font-display text-2xl font-black italic uppercase">Something went wrong</p>
-          <p className="text-smoketext">Please refresh the page. If the problem persists, contact us on 07700 900123.</p>
+          <p className="text-smoketext">Please refresh the page. If the problem persists, contact us on {SITE.phoneDisplay}.</p>
           <button
             data-testid="error-reload-button"
             onClick={() => window.location.reload()}

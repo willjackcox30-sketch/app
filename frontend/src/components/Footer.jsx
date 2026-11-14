@@ -99,7 +99,7 @@ export default function Footer() {
         <div className="hairline mt-14" />
         <div className="flex flex-col items-start justify-between gap-3 pt-6 text-xs text-smoketext sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} RevTech Autos. North Somerset, UK.</p>
-          <p>Phone number shown is a placeholder pending final business details.</p>
+          <p>Phone and WhatsApp: 07348 442302.</p>
         </div>
       </div>
     </footer>
