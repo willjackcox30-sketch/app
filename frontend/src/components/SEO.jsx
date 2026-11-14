@@ -66,6 +66,7 @@ export const autoRepairSchema = {
     postalCode: "BS24 6SQ",
     addressCountry: "GB",
   },
+  email: SITE.email,
   hasMap: "https://www.google.com/maps/place/Revtech+Autos,+Stonebridge+farm,+Hewish,+Weston-super-Mare+BS24+6SQ",
   areaServed: [...SITE.towns, "North Somerset"],
   knowsAbout: [

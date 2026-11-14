@@ -8,7 +8,7 @@ export const SITE = {
   phoneDisplay: "07700 900123",
   phoneHref: "tel:+447700900123",
   whatsapp: "https://wa.me/447700900123?text=Hi%20RevTech%20Autos%2C%20I%27d%20like%20to%20book%20my%20car%20in.",
-  email: "bookings@revtechautos.co.uk",
+  email: "bookings@revtechautos.com",
   addressLine1: "Stonebridge Farm, Hewish",
   addressLine2: "Weston-super-Mare, BS24 6SQ",
   addressFull: "Stonebridge Farm, Hewish, Weston-super-Mare, BS24 6SQ",
