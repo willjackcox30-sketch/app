@@ -16,6 +16,7 @@ User additions: both saved enquiries AND email alerts; realistic placeholders fo
 - Rebrand to owner assets (2026-11-14): real REVTECH AUTOS logo (public/logo.png, mix-blend-screen on dark), palette resampled from logo (electric #0881F4, volt #21B3FA, deep hover #0053D8), brand-matched favicon, og share image.
 
 ## Backlog
-- P0: Confirm final business phone (owner: "business number later date" - placeholder 07700 900123 stays), email display address and workshop address. Alert inbox live: revtechautos@hotmail.com (owner-confirmed, tested).
+- P0: Confirm final business phone (owner: "business number later date" - placeholder 07700 900123 stays) and email display address. Alert inbox live: revtechautos@hotmail.com (owner-confirmed, tested).
+- Done (2026-11-14): real workshop address wired from owner's Google Maps place - Stonebridge Farm, Hewish, Weston-super-Mare, BS24 6SQ: map pin embed, contact/home/footer address, JSON-LD full PostalAddress + hasMap, llms.txt. Opening hours: site links to the Google listing (Google blocks automated reads; owner points to Google) - no fabricated hours in schema.
 - P1: Real customer reviews section fill-in; opening hours once provided; Google Business Profile link; Facebook page URL for sameAs (page exists per owner posters).
 - P2: Booking confirmation email to customer; admin enquiry notes; photo upload for damage.

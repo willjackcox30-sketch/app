@@ -329,7 +329,7 @@ export default function Home() {
                 <MapPin size={20} className="mt-0.5 shrink-0 text-electric" />
                 <div>
                   <p className="font-bold uppercase tracking-wide text-white">Workshop</p>
-                  <p className="mt-1 text-smoketext">North Somerset, United Kingdom. Exact workshop address is confirmed with every booking.</p>
+                  <p className="mt-1 text-smoketext">Stonebridge Farm, Hewish, Weston-super-Mare, BS24 6SQ.</p>
                 </div>
               </Reveal>
               <Reveal delay={0.05} className="flex items-start gap-4">

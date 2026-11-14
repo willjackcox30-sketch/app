@@ -60,9 +60,13 @@ export const autoRepairSchema = {
   url: SITE.siteUrl,
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Stonebridge Farm, Hewish",
+    addressLocality: "Weston-super-Mare",
     addressRegion: "North Somerset",
+    postalCode: "BS24 6SQ",
     addressCountry: "GB",
   },
+  hasMap: "https://www.google.com/maps/place/Revtech+Autos,+Stonebridge+farm,+Hewish,+Weston-super-Mare+BS24+6SQ",
   areaServed: [...SITE.towns, "North Somerset"],
   knowsAbout: [
     "Car servicing",

@@ -59,7 +59,7 @@ export default function Footer() {
                 <MessageCircle size={16} className="text-electric" /> WhatsApp us
               </a>
               <span className="flex items-start gap-2.5 text-smoketext">
-                <MapPin size={16} className="mt-0.5 text-electric" /> North Somerset, United Kingdom
+                <MapPin size={16} className="mt-0.5 text-electric" /> Stonebridge Farm, Hewish, Weston-super-Mare, BS24 6SQ
               </span>
             </div>
           </div>

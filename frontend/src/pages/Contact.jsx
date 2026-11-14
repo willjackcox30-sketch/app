@@ -78,9 +78,9 @@ export default function Contact() {
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-smoketext">Workshop</p>
                   <p className="mt-1 text-sm leading-relaxed text-silver">
-                    North Somerset, United Kingdom.
-                    Exact workshop address is confirmed with every booking - and we serve
-                    Weston-super-Mare, Clevedon, Portishead and Nailsea throughout the week.
+                    Stonebridge Farm, Hewish,
+                    Weston-super-Mare, BS24 6SQ. We serve Weston-super-Mare, Clevedon,
+                    Portishead, Nailsea and the whole of North Somerset from here.
                   </p>
                 </div>
               </Reveal>
@@ -114,21 +114,48 @@ export default function Contact() {
       <section className="border-t border-white/10 bg-carbon" data-testid="contact-map-section">
         <div className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
           <SectionHeading
-            eyebrow="Where we operate"
-            title={<>North Somerset,<br />covered end to end.</>}
-            sub="Our map pin marks the heart of our service area. Book online and we will confirm your visit and the exact workshop location."
+            eyebrow="Find the workshop"
+            title={<>Stonebridge Farm,<br />Hewish.</>}
+            sub="The pin below is our workshop. Book online and we will confirm your visit - directions from Weston-super-Mare, Clevedon, Portishead and Nailsea are all easy runs from the A370."
           />
-          <Reveal delay={0.1} className="mt-12">
+          <Reveal delay={0.06} className="mt-8">
+            <div className="flex flex-wrap items-center gap-4 border border-white/10 bg-steel px-6 py-5" data-testid="contact-hours-block">
+              <span className="text-xs font-bold uppercase tracking-widest2 text-electric">Opening hours</span>
+              <p className="text-sm text-silver">
+                Our up-to-date opening hours live on our Google listing - check today's times there, or message us and we'll confirm.
+              </p>
+              <a
+                href={SITE.mapsLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="contact-hours-google-link"
+                className="ml-auto border border-electric px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors duration-150 hover:bg-electric"
+              >
+                View hours on Google
+              </a>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="mt-10">
             <div className="h-[420px] border border-white/10">
               <iframe
-                title="RevTech Autos location map - North Somerset"
-                src={mapEmbedUrl("North Somerset, UK")}
+                title="RevTech Autos workshop map - Stonebridge Farm, Hewish, Weston-super-Mare BS24 6SQ"
+                src={mapEmbedUrl(SITE.mapQuery)}
                 className="map-dark h-full w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 data-testid="contact-map-embed"
               />
             </div>
+            <a
+              href={SITE.mapsLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="contact-open-in-maps-link"
+              className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-volt transition-colors duration-150 hover:text-white"
+            >
+              Open in Google Maps
+              <MapPin size={13} />
+            </a>
           </Reveal>
           <Reveal delay={0.15} className="mt-8 flex flex-wrap gap-2">
             {AREAS.map((a) => (
