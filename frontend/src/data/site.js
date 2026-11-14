@@ -1,7 +1,7 @@
 export const SITE = {
   name: "RevTech Autos",
   legalName: "RevTech Autos",
-  siteUrl: "https://www.revtechautos.co.uk",
+  siteUrl: "https://www.revtechautos.com",
   tagline: "Precision care for performance cars",
   description:
     "Premium car servicing, engine diagnostics and mechanical repairs across Weston-super-Mare, Clevedon, Portishead, Nailsea and the wider North Somerset area.",

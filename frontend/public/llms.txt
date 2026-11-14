@@ -1,0 +1,14 @@
+# RevTech Autos
+
+Premium independent automotive workshop in North Somerset, United Kingdom. Car servicing, engine diagnostics, mechanical repairs, brake repairs, clutch and gearbox repairs, vehicle inspections, engine replacement and trade work for all makes and models, serving Weston-super-Mare, Clevedon, Portishead, Nailsea and the wider North Somerset area.
+
+## Pages
+
+- Home: overview of the workshop, all eight services, booking widget and contact details
+- Services: index of the eight services, each with its own detail page covering what is included and common questions
+- Areas: local landing pages for Weston-super-Mare, Clevedon, Portishead, Nailsea and the wider North Somerset area
+- About: the workshop's standards, values and approach to honest work
+- Contact: contact form, phone, WhatsApp access and a service-area map
+- Booking: online appointment booking request form; appointments are confirmed by phone or email
+
+The exact workshop address is confirmed with every booking. Opening hours are not published yet.

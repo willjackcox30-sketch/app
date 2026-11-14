@@ -58,8 +58,6 @@ export const autoRepairSchema = {
   name: SITE.name,
   description: SITE.description,
   url: SITE.siteUrl,
-  telephone: "+44 7700 900123",
-  email: SITE.email,
   address: {
     "@type": "PostalAddress",
     addressRegion: "North Somerset",
