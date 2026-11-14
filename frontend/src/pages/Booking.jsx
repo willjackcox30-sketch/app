@@ -2,7 +2,6 @@ import { Phone, MessageCircle, ClipboardList, CalendarCheck, Wrench } from "luci
 import { SEO, autoRepairSchema } from "../components/SEO";
 import { Reveal, SectionHeading } from "../components/Reveal";
 import BookingForm from "../components/BookingForm";
-import BookingLookup from "../components/BookingLookup";
 import { SITE } from "../data/site";
 
 const STEPS = [
@@ -79,9 +78,6 @@ export default function Booking() {
               ))}
             </div>
 
-            <Reveal delay={0.15} className="mt-12">
-              <BookingLookup />
-            </Reveal>
           </div>
 
           <Reveal delay={0.05}>

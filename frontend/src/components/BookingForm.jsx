@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "sonner";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { SERVICES } from "../data/services";
+import BookingLookup from "./BookingLookup";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const TIME_OPTIONS = ["Morning (08:00 - 12:00)", "Afternoon (12:00 - 17:00)", "Flexible"];
@@ -28,8 +29,27 @@ export default function BookingForm({ defaultService = "", dark = false }) {
   const [loading, setLoading] = useState(false);
   const [reference, setReference] = useState(null);
   const [busy, setBusy] = useState(0);
+  const [showLookup, setShowLookup] = useState(false);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+
+  const lookupBlock = (
+    <div className="mt-3 border-t border-white/10 pt-4">
+      <button
+        type="button"
+        onClick={() => setShowLookup((v) => !v)}
+        data-testid="booking-lookup-toggle"
+        className="text-xs font-bold uppercase tracking-widest text-volt transition-colors duration-150 hover:text-white"
+      >
+        {showLookup ? "Hide booking lookup" : "Already booked? Check your booking"}
+      </button>
+      {showLookup && (
+        <div className="mt-4">
+          <BookingLookup />
+        </div>
+      )}
+    </div>
+  );
 
   const onDateChange = (e) => {
     const v = e.target.value;
@@ -84,11 +104,13 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         >
           Make another booking
         </button>
+        {lookupBlock}
       </div>
     );
   }
 
   return (
+    <>
     <form onSubmit={submit} className="flex flex-col gap-4" data-testid="booking-form">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
@@ -160,5 +182,7 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         Times shown are preferences only - we confirm your exact slot by phone or email.
       </p>
     </form>
+    {lookupBlock}
+    </>
   );
 }
