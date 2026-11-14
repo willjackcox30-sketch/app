@@ -7,9 +7,10 @@ import BookingLookup from "./BookingLookup";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const HOURS = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"];
+const MORNING = ["08:00", "09:00", "10:00", "11:00"];
 const SLOT_DEFS = [
-  ...HOURS.map((h) => ({ key: h, label: h, time: h })),
-  { key: "flexible", label: "Flexible", time: "Flexible" },
+  ...HOURS.map((h) => ({ key: h, label: h, time: h, half: MORNING.includes(h) ? "morning" : "afternoon" })),
+  { key: "flexible", label: "Flexible", time: "Flexible", half: "flexible" },
 ];
 
 const inputCls =
@@ -34,7 +35,7 @@ export default function BookingForm({ defaultService = "", dark = false }) {
   const [reference, setReference] = useState(null);
   const [busy, setBusy] = useState(0);
   const [slots, setSlots] = useState(null);
-  const [capacity, setCapacity] = useState(1);
+  const [capacity, setCapacity] = useState(3);
   const [showLookup, setShowLookup] = useState(false);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -67,8 +68,8 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         .get(`${API}/availability`, { params: { month: v.slice(0, 7) } })
         .then(({ data }) => {
           setBusy((data.counts || {})[v] || 0);
-          setCapacity(data.capacity || 1);
-          setSlots(data.slots && data.slots[v] ? data.slots[v] : {});
+          setCapacity(data.capacity || 3);
+          setSlots(data.slots && data.slots[v] ? data.slots[v] : { morning: 0, afternoon: 0, flexible: 0 });
         })
         .catch(() => {});
     }
@@ -170,10 +171,10 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         <div className="sm:col-span-2">
           <span className={labelCls}>Preferred time slot</span>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-5" data-testid="booking-slots">
-            {SLOT_DEFS.map(({ key, label, time }) => {
-              const count = slots ? slots[key] ?? 0 : null;
-              const full = count !== null && key !== "flexible" && count >= capacity;
-              const tight = capacity > 1 && count !== null && !full && key !== "flexible" && count === capacity - 1;
+            {SLOT_DEFS.map(({ key, label, time, half }) => {
+              const count = slots ? slots[half] ?? 0 : null;
+              const full = count !== null && half !== "flexible" && count >= capacity;
+              const tight = count !== null && !full && half !== "flexible" && count === capacity - 1;
               const selected = form.preferred_time === time;
               const look = full
                 ? "border-red-500/50 bg-red-500/10 text-red-300"
@@ -195,7 +196,13 @@ export default function BookingForm({ defaultService = "", dark = false }) {
                 >
                   <span className="text-sm font-bold">{label}</span>
                   <span className="text-[11px] font-bold uppercase tracking-wider" data-testid={`booking-slot-status-${key}`}>
-                    {count === null ? "Pick a date first" : full ? "Fully booked" : tight ? "Filling up" : "Available"}
+                    {count === null
+                      ? "Pick a date first"
+                      : full
+                      ? `${half === "morning" ? "Morning" : "Afternoon"} fully booked`
+                      : tight
+                      ? "Last slot - filling up"
+                      : "Available"}
                   </span>
                 </button>
               );

@@ -380,7 +380,7 @@ async def create_contact(input: ContactCreate):
 
 @api_router.get("/availability")
 async def availability(month: str = Query(..., pattern=r"^\d{4}-\d{2}$")):
-    capacity = int(os.environ.get("SLOT_CAPACITY", "1"))
+    capacity = int(os.environ.get("SLOT_CAPACITY", "3"))
     hours = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"]
     counts: dict[str, int] = {}
     slots: dict[str, dict[str, int]] = {}
@@ -393,15 +393,13 @@ async def availability(month: str = Query(..., pattern=r"^\d{4}-\d{2}$")):
         if not d:
             continue
         counts[d] = counts.get(d, 0) + 1
-        day = slots.setdefault(d, {h: 0 for h in hours})
-        day["flexible"] = day.get("flexible", 0)
+        day = slots.setdefault(d, {"morning": 0, "afternoon": 0, "flexible": 0})
         t = (b.get("preferred_time") or "").lower()
-        if "morning" in t:
-            day["09:00"] += 1
-        elif "afternoon" in t:
-            day["14:00"] += 1
-        elif t in day:
-            day[t] += 1
+        hour = t[:2]
+        if "morning" in t or (hour.isdigit() and hour < "12"):
+            day["morning"] += 1
+        elif "afternoon" in t or (hour.isdigit() and "12" <= hour <= "16"):
+            day["afternoon"] += 1
         else:
             day["flexible"] += 1
     return {"month": month, "capacity": capacity, "hours": hours, "counts": counts, "slots": slots}
