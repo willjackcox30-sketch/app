@@ -27,8 +27,21 @@ export default function BookingForm({ defaultService = "", dark = false }) {
   const [form, setForm] = useState({ ...initial, service: defaultService });
   const [loading, setLoading] = useState(false);
   const [reference, setReference] = useState(null);
+  const [busy, setBusy] = useState(0);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+
+  const onDateChange = (e) => {
+    const v = e.target.value;
+    setForm((f) => ({ ...f, preferred_date: v }));
+    setBusy(0);
+    if (/^\d{4}-\d{2}/.test(v)) {
+      axios
+        .get(`${API}/availability`, { params: { month: v.slice(0, 7) } })
+        .then(({ data }) => setBusy((data.counts || {})[v] || 0))
+        .catch(() => {});
+    }
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -114,8 +127,13 @@ export default function BookingForm({ defaultService = "", dark = false }) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className={labelCls} htmlFor="bf-date">Preferred date *</label>
-          <input id="bf-date" required type="date" className={inputCls} value={form.preferred_date} onChange={set("preferred_date")} min={new Date().toISOString().split("T")[0]} data-testid="booking-date-input" />
+          <input id="bf-date" required type="date" className={inputCls} value={form.preferred_date} onChange={onDateChange} min={new Date().toISOString().split("T")[0]} data-testid="booking-date-input" />
         </div>
+        {busy > 0 && (
+          <p className="text-xs font-bold text-volt sm:col-span-2" data-testid="booking-busy-hint">
+            {busy} appointment{busy === 1 ? " is" : "s are"} already in the diary for this date - we'll plan around them.
+          </p>
+        )}
         <div>
           <label className={labelCls} htmlFor="bf-time">Preferred time</label>
           <select id="bf-time" className={`${inputCls} appearance-none`} value={form.preferred_time} onChange={set("preferred_time")} data-testid="booking-time-select">

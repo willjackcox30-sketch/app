@@ -14,7 +14,7 @@ import httpx
 import jwt
 from dotenv import load_dotenv
 from bson import ObjectId
-from fastapi import FastAPI, APIRouter, Depends, HTTPException, Request
+from fastapi import FastAPI, APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from motor.motor_asyncio import AsyncIOMotorClient
 from pymongo import ASCENDING, DESCENDING, IndexModel
@@ -57,6 +57,7 @@ INDEXES: dict[str, list[IndexModel]] = {
         IndexModel([("id", ASCENDING)], name="id", unique=True),
         IndexModel([("created_at", DESCENDING)], name="created_at_desc"),
         IndexModel([("status", ASCENDING)], name="status"),
+        IndexModel([("preferred_date", ASCENDING)], name="preferred_date"),
     ],
     "contact_messages": [
         IndexModel([("id", ASCENDING)], name="id", unique=True),
@@ -339,6 +340,7 @@ async def root():
 @api_router.post("/booking")
 async def create_booking(input: BookingCreate):
     data = input.model_dump()
+    data["vehicle_reg"] = re.sub(r"\s+", "", data["vehicle_reg"].upper())
     data["id"] = "RT-" + uuid.uuid4().hex[:8].upper()
     data["status"] = "new"
     data["created_at"] = datetime.now(timezone.utc).isoformat()
@@ -374,6 +376,42 @@ async def create_contact(input: ContactCreate):
             logger.error("Contact alert email failed: %s", exc)
 
     return {"success": True, "reference": data["id"], "email_alert_sent": email_sent}
+
+
+@api_router.get("/availability")
+async def availability(month: str = Query(..., pattern=r"^\d{4}-\d{2}$")):
+    counts: dict[str, int] = {}
+    cursor = db.bookings.find(
+        {"preferred_date": {"$regex": f"^{month}", "$options": "i"}, "status": {"$ne": "closed"}},
+        {"_id": 0, "preferred_date": 1},
+    )
+    async for b in cursor:
+        d = b.get("preferred_date")
+        if d:
+            counts[d] = counts.get(d, 0) + 1
+    return {"month": month, "counts": counts}
+
+
+@api_router.get("/booking/lookup")
+async def booking_lookup(
+    ref: str = Query(..., min_length=6, max_length=20),
+    reg: str = Query(..., min_length=2, max_length=15),
+):
+    doc = await db.bookings.find_one(
+        {"id": ref.strip().upper(), "vehicle_reg": re.sub(r"\s+", "", reg.strip().upper())},
+        {"_id": 0},
+    )
+    if not doc:
+        raise HTTPException(status_code=404, detail="No booking found for that reference and registration")
+    return {
+        "reference": doc["id"],
+        "service": doc["service"],
+        "vehicle": f"{doc['vehicle_make_model']} ({doc['vehicle_reg']})",
+        "preferred_date": doc["preferred_date"],
+        "preferred_time": doc["preferred_time"],
+        "status": doc["status"],
+        "created_at": doc["created_at"],
+    }
 
 
 # ---------------- Admin auth ----------------

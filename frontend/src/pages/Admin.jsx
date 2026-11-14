@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "sonner";
 import { Loader2, LogOut, RefreshCw, ChevronDown, MessageSquare, CalendarClock } from "lucide-react";
 import { LogoMark } from "../components/Logo";
+import DiaryView from "../components/DiaryView";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const STATUS_OPTIONS = ["new", "in_progress", "booked", "closed"];
@@ -295,6 +296,7 @@ export default function Admin() {
             { key: "all", label: "All" },
             { key: "bookings", label: "Booking requests" },
             { key: "messages", label: "Messages" },
+            { key: "diary", label: "Diary" },
           ].map((t) => (
             <button
               key={t.key}
@@ -309,7 +311,9 @@ export default function Admin() {
           ))}
         </div>
 
-        <div className="mt-6 border border-white/10 bg-steel">
+        {tab === "diary" && <DiaryView bookings={data?.bookings ?? []} onStatusChange={onStatusChange} />}
+
+        <div className={`mt-6 border border-white/10 bg-steel ${tab === "diary" ? "hidden" : ""}`}>
           {showBookings && (
             <section>
               <h2 className="border-b border-white/10 bg-black/40 px-5 py-3 text-xs font-bold uppercase tracking-widest text-volt">
