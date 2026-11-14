@@ -6,7 +6,11 @@ import { SERVICES } from "../data/services";
 import BookingLookup from "./BookingLookup";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
-const TIME_OPTIONS = ["Morning (08:00 - 12:00)", "Afternoon (12:00 - 17:00)", "Flexible"];
+const SLOT_DEFS = [
+  { key: "morning", label: "Morning", time: "Morning (08:00 - 12:00)" },
+  { key: "afternoon", label: "Afternoon", time: "Afternoon (12:00 - 17:00)" },
+  { key: "flexible", label: "Flexible", time: "Flexible" },
+];
 
 const inputCls =
   "w-full border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-zinc-500 transition-colors duration-150 focus:border-electric focus:outline-none";
@@ -20,7 +24,7 @@ const initial = {
   vehicle_make_model: "",
   service: "",
   preferred_date: "",
-  preferred_time: TIME_OPTIONS[0],
+  preferred_time: "Flexible",
   message: "",
 };
 
@@ -29,6 +33,8 @@ export default function BookingForm({ defaultService = "", dark = false }) {
   const [loading, setLoading] = useState(false);
   const [reference, setReference] = useState(null);
   const [busy, setBusy] = useState(0);
+  const [slots, setSlots] = useState(null);
+  const [capacity, setCapacity] = useState(3);
   const [showLookup, setShowLookup] = useState(false);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -55,10 +61,15 @@ export default function BookingForm({ defaultService = "", dark = false }) {
     const v = e.target.value;
     setForm((f) => ({ ...f, preferred_date: v }));
     setBusy(0);
+    setSlots(null);
     if (/^\d{4}-\d{2}/.test(v)) {
       axios
         .get(`${API}/availability`, { params: { month: v.slice(0, 7) } })
-        .then(({ data }) => setBusy((data.counts || {})[v] || 0))
+        .then(({ data }) => {
+          setBusy((data.counts || {})[v] || 0);
+          setCapacity(data.capacity || 3);
+          setSlots((data.slots || {})[v] || { morning: 0, afternoon: 0, flexible: 0 });
+        })
         .catch(() => {});
     }
   };
@@ -156,13 +167,40 @@ export default function BookingForm({ defaultService = "", dark = false }) {
             {busy} appointment{busy === 1 ? " is" : "s are"} already in the diary for this date - we'll plan around them.
           </p>
         )}
-        <div>
-          <label className={labelCls} htmlFor="bf-time">Preferred time</label>
-          <select id="bf-time" className={`${inputCls} appearance-none`} value={form.preferred_time} onChange={set("preferred_time")} data-testid="booking-time-select">
-            {TIME_OPTIONS.map((t) => (
-              <option key={t} value={t} className="bg-carbon">{t}</option>
-            ))}
-          </select>
+        <div className="sm:col-span-2">
+          <span className={labelCls}>Preferred time slot</span>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3" data-testid="booking-slots">
+            {SLOT_DEFS.map(({ key, label, time }) => {
+              const count = slots ? slots[key] || 0 : null;
+              const full = count !== null && key !== "flexible" && count >= capacity;
+              const tight = count !== null && !full && key !== "flexible" && count >= capacity - 1;
+              const selected = form.preferred_time === time;
+              const look = full
+                ? "border-red-500/50 bg-red-500/10 text-red-300"
+                : tight
+                ? "border-amber-500/60 bg-amber-500/10 text-amber-200"
+                : count !== null
+                ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-200"
+                : "border-white/15 bg-white/5 text-smoketext";
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  disabled={full}
+                  onClick={() => setForm((f) => ({ ...f, preferred_time: time }))}
+                  data-testid={`booking-slot-${key}`}
+                  aria-pressed={selected}
+                  title={full ? "Fully booked - pick another slot or choose Flexible" : undefined}
+                  className={`flex flex-col items-start gap-0.5 border px-4 py-3 text-left transition-colors duration-150 ${look} ${full ? "cursor-not-allowed opacity-60" : "hover:border-electric"} ${selected ? "ring-2 ring-electric" : ""}`}
+                >
+                  <span className="text-sm font-bold">{label}</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider" data-testid={`booking-slot-status-${key}`}>
+                    {count === null ? "Pick a date first" : full ? "Fully booked" : tight ? "Filling up" : "Available"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
       <div>

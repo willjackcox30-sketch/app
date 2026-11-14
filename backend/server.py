@@ -380,16 +380,27 @@ async def create_contact(input: ContactCreate):
 
 @api_router.get("/availability")
 async def availability(month: str = Query(..., pattern=r"^\d{4}-\d{2}$")):
+    capacity = int(os.environ.get("SLOT_CAPACITY", "3"))
     counts: dict[str, int] = {}
+    slots: dict[str, dict[str, int]] = {}
     cursor = db.bookings.find(
         {"preferred_date": {"$regex": f"^{month}", "$options": "i"}, "status": {"$ne": "closed"}},
-        {"_id": 0, "preferred_date": 1},
+        {"_id": 0, "preferred_date": 1, "preferred_time": 1},
     )
     async for b in cursor:
         d = b.get("preferred_date")
-        if d:
-            counts[d] = counts.get(d, 0) + 1
-    return {"month": month, "counts": counts}
+        if not d:
+            continue
+        counts[d] = counts.get(d, 0) + 1
+        day = slots.setdefault(d, {"morning": 0, "afternoon": 0, "flexible": 0})
+        t = (b.get("preferred_time") or "").lower()
+        if "morning" in t:
+            day["morning"] += 1
+        elif "afternoon" in t:
+            day["afternoon"] += 1
+        else:
+            day["flexible"] += 1
+    return {"month": month, "capacity": capacity, "counts": counts, "slots": slots}
 
 
 @api_router.get("/booking/lookup")
