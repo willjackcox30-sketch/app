@@ -38,6 +38,14 @@ export default function BookingForm({ defaultService = "", dark = false }) {
   const [busy, setBusy] = useState(0);
   const [slots, setSlots] = useState(null);
   const [capacity, setCapacity] = useState(3);
+  const [engineDates, setEngineDates] = useState([]);
+  const dateViolationVisible =
+    form.service === "Engine Replacement" &&
+    engineDates.some((ed) => {
+      const a = new Date(ed);
+      const b = new Date(form.preferred_date);
+      return !isNaN(a) && !isNaN(b) && Math.abs((a - b) / 86400000) <= 3;
+    });
   const [showLookup, setShowLookup] = useState(false);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -71,6 +79,7 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         .then(({ data }) => {
           setBusy((data.counts || {})[v] || 0);
           setCapacity(data.capacity || 3);
+          setEngineDates(data.engine_dates || []);
           setSlots(data.slots && data.slots[v]
             ? data.slots[v]
             : { morning: { heavy: 0, light: 0 }, afternoon: { heavy: 0, light: 0 }, flexible: { heavy: 0, light: 0 } });
@@ -174,12 +183,23 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         )}
         <div className="sm:col-span-2">
           <span className={labelCls}>Preferred time slot</span>
+          {dateViolationVisible && (
+            <p className="text-xs font-bold text-red-300" data-testid="booking-engine-warning">
+              Only one engine job every 3 days - that date sits too close to an existing engine booking. Pick a date further away or call us.
+            </p>
+          )}
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-5" data-testid="booking-slots">
             {SLOT_DEFS.map(({ key, label, time, half }) => {
               const isLight = LIGHT_SERVICES.includes(form.service);
+              const isEngine = form.service === "Engine Replacement";
+              const dateViolation = isEngine && engineDates.some((ed) => {
+                const a = new Date(ed);
+                const b = new Date(form.preferred_date);
+                return !isNaN(a) && !isNaN(b) && Math.abs((a - b) / 86400000) <= 3;
+              });
               const halfData = slots ? slots[half] || { heavy: 0, light: 0 } : null;
               const heavy = halfData ? halfData.heavy || 0 : null;
-              const full = !isLight && heavy !== null && half !== "flexible" && heavy >= capacity;
+              const full = (isEngine && dateViolation) || (!isLight && heavy !== null && half !== "flexible" && heavy >= capacity);
               const tight = !isLight && heavy !== null && !full && half !== "flexible" && heavy === capacity - 1;
               const selected = form.preferred_time === time;
               const look = full
@@ -189,6 +209,8 @@ export default function BookingForm({ defaultService = "", dark = false }) {
                 : "border-emerald-500/50 bg-emerald-500/10 text-emerald-200";
               const statusText = halfData === null
                 ? "Pick a date first"
+                : full && isEngine && dateViolation
+                ? "Engine bay reserved"
                 : isLight
                 ? "Available"
                 : full
