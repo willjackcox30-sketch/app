@@ -14,7 +14,7 @@ export default function NotFound() {
           That page does not exist - but your booking does. Head back and we will get your car looked after.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Link to="/" data-testid="notfound-home-button" className="bg-electric px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0052cc]">
+          <Link to="/" data-testid="notfound-home-button" className="bg-electric px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8]">
             Back to home
           </Link>
           <Link to="/booking" data-testid="notfound-booking-button" className="border border-white/20 px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:border-volt hover:text-volt">

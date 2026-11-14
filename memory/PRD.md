@@ -12,8 +12,10 @@ User additions: both saved enquiries AND email alerts; realistic placeholders fo
 
 ## Done (2026-11-14)
 - All pages, forms, admin dashboard, auth, seeding, email integration (proxy verified deliverable; alerts parked on placeholder recipient), full API chain tested via curl; desktop + mobile screenshots verified.
+- Custom domain wired: https://www.revtechautos.com in canonical, og:url, sitemap.xml, robots.txt (with explicit AI-crawler group), JSON-LD; llms.txt + og-image.jpg share card added.
+- Rebrand to owner assets (2026-11-14): real REVTECH AUTOS logo (public/logo.png, mix-blend-screen on dark), palette resampled from logo (electric #0881F4, volt #21B3FA, deep hover #0053D8), brand-matched favicon, og share image.
 
 ## Backlog
-- P0: Set real OWNER_EMAIL to switch on enquiry email alerts; confirm final phone/WhatsApp/email/address and swap placeholders (phone: 07700 900123 is an Ofcom fictional number).
-- P1: Real customer reviews section fill-in; opening hours once provided; Google Business Profile link.
+- P0: Set real OWNER_EMAIL to switch on enquiry email alerts; confirm final business phone (owner: "business number later date" - placeholder 07700 900123 stays), email and workshop address.
+- P1: Real customer reviews section fill-in; opening hours once provided; Google Business Profile link; Facebook page URL for sameAs (page exists per owner posters).
 - P2: Booking confirmation email to customer; admin enquiry notes; photo upload for damage.

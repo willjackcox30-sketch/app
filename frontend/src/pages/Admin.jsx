@@ -81,7 +81,7 @@ function LoginView({ onLogin }) {
             type="submit"
             disabled={loading}
             data-testid="admin-login-submit-button"
-            className="flex items-center justify-center gap-2 bg-electric px-6 py-3.5 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0052cc] disabled:opacity-60"
+            className="flex items-center justify-center gap-2 bg-electric px-6 py-3.5 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8] disabled:opacity-60"
           >
             {loading ? <Loader2 size={16} className="animate-spin" /> : null}
             Sign in

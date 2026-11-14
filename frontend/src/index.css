@@ -7,8 +7,8 @@
   --carbon: #121212;
   --steel: #1A1A1A;
   --edge: #27272A;
-  --electric: #0066FF;
-  --volt: #00E5FF;
+  --electric: #0881F4;
+  --volt: #21B3FA;
   --silver: #E4E4E7;
 }
 
@@ -66,7 +66,7 @@ body {
   color: transparent;
 }
 .text-stroke-blue {
-  -webkit-text-stroke: 1.5px rgba(0, 102, 255, 0.65);
+  -webkit-text-stroke: 1.5px rgba(8, 129, 244, 0.65);
   color: transparent;
 }
 
@@ -84,7 +84,7 @@ body {
 }
 
 .hairline {
-  background: linear-gradient(90deg, rgba(0, 102, 255, 0), rgba(0, 102, 255, 0.7), rgba(0, 102, 255, 0));
+  background: linear-gradient(90deg, rgba(8, 129, 244, 0), rgba(8, 129, 244, 0.7), rgba(8, 129, 244, 0));
   height: 1px;
 }
 
@@ -96,8 +96,8 @@ body {
   transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
 }
 .card-glow:hover {
-  border-color: rgba(0, 102, 255, 0.65);
-  box-shadow: 0 0 24px rgba(0, 102, 255, 0.25);
+  border-color: rgba(8, 129, 244, 0.65);
+  box-shadow: 0 0 24px rgba(8, 129, 244, 0.3);
   transform: translateY(-4px);
 }
 

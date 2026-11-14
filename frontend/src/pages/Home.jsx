@@ -138,7 +138,7 @@ export default function Home() {
                   e.preventDefault();
                   window.__lenis ? window.__lenis.scrollTo("#book") : document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="bg-electric px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0052cc]"
+                className="bg-electric px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8]"
               >
                 Book your slot
               </a>

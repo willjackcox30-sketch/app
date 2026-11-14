@@ -60,7 +60,7 @@ export default function Navbar() {
           <Link
             to="/booking"
             data-testid="nav-book-now-button"
-            className="group relative overflow-hidden bg-electric px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors duration-150 hover:bg-[#0052cc]"
+            className="group relative overflow-hidden bg-electric px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors duration-150 hover:bg-[#0053D8]"
           >
             Book now
           </Link>

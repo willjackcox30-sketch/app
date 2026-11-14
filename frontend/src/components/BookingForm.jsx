@@ -133,7 +133,7 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         type="submit"
         disabled={loading}
         data-testid="booking-submit-button"
-        className="group relative flex items-center justify-center gap-2 bg-electric px-6 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0052cc] disabled:cursor-not-allowed disabled:opacity-60"
+        className="group relative flex items-center justify-center gap-2 bg-electric px-6 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
         {loading ? "Sending request..." : "Request appointment"}
