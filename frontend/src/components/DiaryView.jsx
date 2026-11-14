@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 export const STATUS_LABELS = { new: "New", in_progress: "In progress", booked: "Booked", closed: "Closed" };
 export const STATUS_STYLES = {
@@ -16,6 +17,7 @@ export default function DiaryView({ bookings, onStatusChange }) {
   const now = new Date();
   const [ym, setYm] = useState({ y: now.getFullYear(), m: now.getMonth() });
   const [selected, setSelected] = useState(keyOf(now.getFullYear(), now.getMonth(), now.getDate()));
+  const [openId, setOpenId] = useState(null);
 
   const byDate = useMemo(() => {
     const map = {};
@@ -84,34 +86,57 @@ export default function DiaryView({ bookings, onStatusChange }) {
       <div className="border-t border-white/10 bg-black/30 p-5" data-testid="diary-day-panel">
         <p className="text-xs font-bold uppercase tracking-widest text-volt">
           {selected.split("-").reverse().join("/")} - {dayBookings.length} appointment{dayBookings.length === 1 ? "" : "s"}
+          <span className="ml-2 font-medium normal-case tracking-normal text-zinc-500">- tap an appointment to open it</span>
         </p>
         <div className="mt-4 flex flex-col gap-3">
           {dayBookings.length === 0 && (
             <p className="text-sm text-zinc-500" data-testid="diary-empty-day">No appointments in the diary for this day.</p>
           )}
-          {dayBookings.map((b) => (
-            <div key={b.id} className="flex flex-wrap items-center justify-between gap-3 border border-white/10 bg-night px-4 py-3" data-testid={`diary-item-${b.id}`}>
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-white">
-                  {b.preferred_time} - {b.name} <span className="ml-2 text-xs text-zinc-500">{b.id}</span>
-                </p>
-                <p className="text-xs text-smoketext">
-                  {b.service} - {b.vehicle_make_model} ({b.vehicle_reg}) - {b.phone}
-                </p>
+          {dayBookings.map((b) => {
+            const open = openId === b.id;
+            return (
+              <div key={b.id} className="border border-white/10 bg-night" data-testid={`diary-item-${b.id}`}>
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                  <button
+                    onClick={() => setOpenId(open ? null : b.id)}
+                    className="min-w-0 cursor-pointer text-left"
+                    data-testid="diary-item-open"
+                  >
+                    <p className="text-sm font-bold text-white">
+                      {b.preferred_time} - {b.name} <span className="ml-2 text-xs text-zinc-500">{b.id}</span>
+                    </p>
+                    <p className="text-xs text-smoketext">
+                      {b.service} - {b.vehicle_make_model} ({b.vehicle_reg}) - {b.phone}
+                    </p>
+                  </button>
+                  <div className="flex items-center gap-3">
+                    <select
+                      value={b.status}
+                      onChange={(e) => onStatusChange("booking", b.id, e.target.value)}
+                      data-testid="diary-status-select"
+                      aria-label={`Status for ${b.id}`}
+                      className="border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white focus:border-electric focus:outline-none"
+                    >
+                      {Object.entries(STATUS_LABELS).map(([k, v]) => (
+                        <option key={k} value={k} className="bg-carbon">{v}</option>
+                      ))}
+                    </select>
+                    <ChevronDown size={16} className={`text-electric transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+                  </div>
+                </div>
+                {open && (
+                  <div className="border-t border-white/10 px-4 py-4 text-sm" data-testid="diary-item-detail">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Email</p>
+                    <a href={`mailto:${b.email}`} className="block break-all font-bold text-white transition-colors duration-150 hover:text-volt">{b.email}</a>
+                    <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500">Message</p>
+                    <p className="mt-1 leading-relaxed text-silver">{b.message || "-"}</p>
+                    <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500">Received</p>
+                    <p className="mt-1 text-silver">{new Date(b.created_at).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</p>
+                  </div>
+                )}
               </div>
-              <select
-                value={b.status}
-                onChange={(e) => onStatusChange("booking", b.id, e.target.value)}
-                data-testid="diary-status-select"
-                aria-label={`Status for ${b.id}`}
-                className="border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white focus:border-electric focus:outline-none"
-              >
-                {Object.entries(STATUS_LABELS).map(([k, v]) => (
-                  <option key={k} value={k} className="bg-carbon">{v}</option>
-                ))}
-              </select>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
