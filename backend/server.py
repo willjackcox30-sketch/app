@@ -337,7 +337,7 @@ async def root():
     return {"message": "RevTech Autos API running", "status": "ok"}
 
 
-LIGHT_SERVICES = {"vehicle inspections"}
+LIGHT_SERVICES = {"vehicle inspections", "engine diagnostics"}
 
 
 def _half_day(preferred_time: str) -> str:

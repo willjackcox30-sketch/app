@@ -5,7 +5,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { SERVICES } from "../data/services";
 import BookingLookup from "./BookingLookup";
 
-const LIGHT_SERVICES = ["Vehicle Inspections"];
+const LIGHT_SERVICES = ["Vehicle Inspections", "Engine Diagnostics"];
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const HOURS = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"];
@@ -190,7 +190,7 @@ export default function BookingForm({ defaultService = "", dark = false }) {
               const statusText = halfData === null
                 ? "Pick a date first"
                 : isLight
-                ? "Available - light work"
+                ? "Available"
                 : full
                 ? `${half === "morning" ? "Morning" : "Afternoon"} fully booked`
                 : tight
