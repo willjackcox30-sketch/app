@@ -5,3 +5,5 @@
 - Check session: GET /api/admin/me (cookie or Bearer). Refresh: POST /api/admin/refresh. Logout: POST /api/admin/logout clears cookies.
 - Protected: GET /api/admin/enquiries, PATCH /api/admin/enquiries/{booking|message}/{id} (status: new|in_progress|booked|closed).
 - Verified 2026-11-14: bad password -> 401; good login -> cookies + user; /me OK; enquiries list OK; PATCH status OK; refresh OK; logout OK.
+
+- Change password: POST /api/admin/change-password (auth required) {current_password, new_password min 8} — verifies current password, re-hashes with bcrypt. Verified 2026-11-14: wrong current -> 400; change -> success; old password 401 on login; new password 200; reverted to documented password afterwards.

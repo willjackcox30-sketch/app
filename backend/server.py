@@ -326,6 +326,12 @@ class LoginInput(BaseModel):
     password: str = Field(min_length=1, max_length=200)
 
 
+class PasswordChange(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    current_password: str = Field(min_length=1, max_length=200)
+    new_password: str = Field(min_length=8, max_length=200)
+
+
 # ---------------- App ----------------
 
 app = FastAPI()
@@ -550,6 +556,20 @@ async def admin_logout():
 @api_router.get("/admin/me")
 async def admin_me(user: dict = Depends(get_current_admin)):
     return {"email": user["email"], "name": user.get("name", "Admin"), "role": user["role"]}
+
+
+@api_router.post("/admin/change-password")
+async def admin_change_password(input: PasswordChange, user: dict = Depends(get_current_admin)):
+    record = await db.users.find_one({"_id": ObjectId(user["_id"])})
+    if not record or not verify_password(input.current_password, record.get("password_hash", "")):
+        raise HTTPException(status_code=400, detail="Current password is incorrect")
+    if input.current_password == input.new_password:
+        raise HTTPException(status_code=422, detail="New password must be different from the current one")
+    await db.users.update_one(
+        {"_id": record["_id"]},
+        {"$set": {"password_hash": hash_password(input.new_password)}},
+    )
+    return {"success": True}
 
 
 # ---------------- Admin enquiries ----------------

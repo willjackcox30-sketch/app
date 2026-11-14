@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
-import { Loader2, LogOut, RefreshCw, ChevronDown, MessageSquare, CalendarClock } from "lucide-react";
+import { Loader2, LogOut, RefreshCw, ChevronDown, MessageSquare, CalendarClock, KeyRound } from "lucide-react";
 import { LogoMark } from "../components/Logo";
 import DiaryView from "../components/DiaryView";
 
@@ -176,6 +176,36 @@ export default function Admin() {
   const [data, setData] = useState(null);
   const [tab, setTab] = useState("all");
   const [expanded, setExpanded] = useState(null);
+  const [showPw, setShowPw] = useState(false);
+  const [pw0, setPw0] = useState("");
+  const [pw1, setPw1] = useState("");
+  const [pw2, setPw2] = useState("");
+  const [pwLoading, setPwLoading] = useState(false);
+
+  const changePassword = async (e) => {
+    e.preventDefault();
+    if (pw1 !== pw2) {
+      toast.error("New passwords do not match");
+      return;
+    }
+    if (pw1.length < 8) {
+      toast.error("New password must be at least 8 characters");
+      return;
+    }
+    setPwLoading(true);
+    try {
+      await axios.post(`${API}/admin/change-password`, { current_password: pw0, new_password: pw1 }, { withCredentials: true });
+      toast.success("Password updated - use it next time you sign in");
+      setShowPw(false);
+      setPw0("");
+      setPw1("");
+      setPw2("");
+    } catch (err) {
+      toast.error(formatApiErrorDetail(err.response?.data?.detail));
+    } finally {
+      setPwLoading(false);
+    }
+  };
 
   const loadEnquiries = useCallback(async () => {
     try {
@@ -259,6 +289,13 @@ export default function Admin() {
           </div>
           <div className="flex items-center gap-3">
             <button
+              onClick={() => setShowPw((v) => !v)}
+              data-testid="admin-change-password-button"
+              className="flex items-center gap-2 border border-white/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-silver transition-colors duration-150 hover:border-electric hover:text-white"
+            >
+              <KeyRound size={13} /> Password
+            </button>
+            <button
               onClick={loadEnquiries}
               data-testid="admin-refresh-button"
               className="flex items-center gap-2 border border-white/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-silver transition-colors duration-150 hover:border-electric hover:text-white"
@@ -275,6 +312,56 @@ export default function Admin() {
           </div>
         </div>
       </header>
+
+      {showPw && (
+        <div className="border-b border-white/10 bg-carbon">
+          <form onSubmit={changePassword} className="mx-auto flex max-w-7xl flex-wrap items-end gap-3 px-5 py-4" data-testid="admin-password-form">
+            <div>
+              <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-zinc-500">Current password</p>
+              <input
+                type="password"
+                required
+                value={pw0}
+                onChange={(e) => setPw0(e.target.value)}
+                data-testid="admin-current-password-input"
+                className="w-52 border border-white/15 bg-white/5 px-3 py-2 text-sm text-white focus:border-electric focus:outline-none"
+              />
+            </div>
+            <div>
+              <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-zinc-500">New password (min 8)</p>
+              <input
+                type="password"
+                required
+                minLength={8}
+                value={pw1}
+                onChange={(e) => setPw1(e.target.value)}
+                data-testid="admin-new-password-input"
+                className="w-52 border border-white/15 bg-white/5 px-3 py-2 text-sm text-white focus:border-electric focus:outline-none"
+              />
+            </div>
+            <div>
+              <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-zinc-500">Repeat new password</p>
+              <input
+                type="password"
+                required
+                minLength={8}
+                value={pw2}
+                onChange={(e) => setPw2(e.target.value)}
+                data-testid="admin-confirm-password-input"
+                className="w-52 border border-white/15 bg-white/5 px-3 py-2 text-sm text-white focus:border-electric focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={pwLoading}
+              data-testid="admin-password-submit-button"
+              className="flex items-center gap-2 bg-electric px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8] disabled:opacity-60"
+            >
+              {pwLoading ? <Loader2 size={13} className="animate-spin" /> : <KeyRound size={13} />} Update
+            </button>
+          </form>
+        </div>
+      )}
 
       <main className="mx-auto max-w-7xl px-5 py-10 lg:px-8">
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
