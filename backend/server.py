@@ -466,15 +466,7 @@ async def booking_lookup(
     )
     if not doc:
         raise HTTPException(status_code=404, detail="No booking found for that reference and registration")
-    return {
-        "reference": doc["id"],
-        "service": doc["service"],
-        "vehicle": f"{doc['vehicle_make_model']} ({doc['vehicle_reg']})",
-        "preferred_date": doc["preferred_date"],
-        "preferred_time": doc["preferred_time"],
-        "status": doc["status"],
-        "created_at": doc["created_at"],
-    }
+    return {"booking": doc}
 
 
 # ---------------- Admin auth ----------------
