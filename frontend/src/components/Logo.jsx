@@ -1,4 +1,4 @@
-const Logo = ({ className = "", imgClass = "h-11 sm:h-12" }) => (
+const Logo = ({ className = "", imgClass = "h-14 sm:h-16" }) => (
   <img
     src="/logo.png"
     alt="RevTech Autos — Mechanical Repairs, Diagnostics, Servicing"
