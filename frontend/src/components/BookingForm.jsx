@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
 import { CheckCircle2, Loader2 } from "lucide-react";
@@ -38,14 +38,21 @@ export default function BookingForm({ defaultService = "", dark = false }) {
   const [busy, setBusy] = useState(0);
   const [slots, setSlots] = useState(null);
   const [capacity, setCapacity] = useState(3);
-  const [engineDates, setEngineDates] = useState([]);
-  const dateViolationVisible =
-    form.service === "Engine Replacement" &&
-    engineDates.some((ed) => {
-      const a = new Date(ed);
-      const b = new Date(form.preferred_date);
-      return !isNaN(a) && !isNaN(b) && Math.abs((a - b) / 86400000) <= 3;
-    });
+  const [engineAvailable, setEngineAvailable] = useState(true);
+
+  const fetchEngineState = () => {
+    const m = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, "0")}`;
+    axios
+      .get(`${API}/availability`, { params: { month: m } })
+      .then(({ data }) => {
+        setEngineAvailable(data.engine_available !== false);
+        if (data.engine_available === false) {
+          setForm((f) => (f.service === "Engine Replacement" ? { ...f, service: "" } : f));
+        }
+      })
+      .catch(() => {});
+  };
+  useEffect(fetchEngineState, []);
   const [showLookup, setShowLookup] = useState(false);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -79,7 +86,7 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         .then(({ data }) => {
           setBusy((data.counts || {})[v] || 0);
           setCapacity(data.capacity || 3);
-          setEngineDates(data.engine_dates || []);
+          setEngineAvailable(data.engine_available !== false);
           setSlots(data.slots && data.slots[v]
             ? data.slots[v]
             : { morning: { heavy: 0, light: 0 }, afternoon: { heavy: 0, light: 0 }, flexible: { heavy: 0, light: 0 } });
@@ -94,6 +101,7 @@ export default function BookingForm({ defaultService = "", dark = false }) {
     try {
       const { data } = await axios.post(`${API}/booking`, form, { withCredentials: true });
       setReference(data.reference);
+      fetchEngineState();
       toast.success(`Booking request received - reference ${data.reference}`);
     } catch (err) {
       const detail = err.response?.data?.detail;
@@ -165,11 +173,21 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         <label className={labelCls} htmlFor="bf-service">Service needed *</label>
         <select id="bf-service" required className={`${inputCls} appearance-none`} value={form.service} onChange={set("service")} data-testid="booking-service-select">
           <option value="" disabled className="bg-carbon">Select a service...</option>
-          {SERVICES.map((s) => (
-            <option key={s.slug} value={s.name} className="bg-carbon">{s.name}</option>
-          ))}
+          {SERVICES.map((s) => {
+            const eliminated = s.slug === "engine-replacement" && !engineAvailable;
+            return (
+              <option key={s.slug} value={s.name} disabled={eliminated} className="bg-carbon">
+                {eliminated ? "Engine Replacement - fully committed (call us)" : s.name}
+              </option>
+            );
+          })}
           <option value="Not sure - please advise" className="bg-carbon">Not sure - please advise</option>
         </select>
+        {!engineAvailable && (
+          <p className="text-xs font-bold text-amber-300" data-testid="booking-engine-note">
+            We can only take one engine job at a time - the diary is committed. Call 07348 442302 to discuss timing.
+          </p>
+        )}
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
@@ -183,23 +201,12 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         )}
         <div className="sm:col-span-2">
           <span className={labelCls}>Preferred time slot</span>
-          {dateViolationVisible && (
-            <p className="text-xs font-bold text-red-300" data-testid="booking-engine-warning">
-              Only one engine job every 3 days - that date sits too close to an existing engine booking. Pick a date further away or call us.
-            </p>
-          )}
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-5" data-testid="booking-slots">
             {SLOT_DEFS.map(({ key, label, time, half }) => {
               const isLight = LIGHT_SERVICES.includes(form.service);
-              const isEngine = form.service === "Engine Replacement";
-              const dateViolation = isEngine && engineDates.some((ed) => {
-                const a = new Date(ed);
-                const b = new Date(form.preferred_date);
-                return !isNaN(a) && !isNaN(b) && Math.abs((a - b) / 86400000) <= 3;
-              });
               const halfData = slots ? slots[half] || { heavy: 0, light: 0 } : null;
               const heavy = halfData ? halfData.heavy || 0 : null;
-              const full = (isEngine && dateViolation) || (!isLight && heavy !== null && half !== "flexible" && heavy >= capacity);
+              const full = !isLight && heavy !== null && half !== "flexible" && heavy >= capacity;
               const tight = !isLight && heavy !== null && !full && half !== "flexible" && heavy === capacity - 1;
               const selected = form.preferred_time === time;
               const look = full
@@ -209,8 +216,6 @@ export default function BookingForm({ defaultService = "", dark = false }) {
                 : "border-emerald-500/50 bg-emerald-500/10 text-emerald-200";
               const statusText = halfData === null
                 ? "Pick a date first"
-                : full && isEngine && dateViolation
-                ? "Engine bay reserved"
                 : isLight
                 ? "Available"
                 : full

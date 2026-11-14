@@ -361,24 +361,14 @@ async def create_booking(input: BookingCreate):
     half = _half_day(data["preferred_time"])
     light = data["service"].strip().lower() in LIGHT_SERVICES
     if data["service"].strip().lower() == "engine replacement":
-        try:
-            req_date = datetime.strptime(data["preferred_date"], "%Y-%m-%d").date()
-        except ValueError:
-            req_date = None
-        if req_date:
-            async for b in db.bookings.find(
-                {"service": {"$regex": "^engine replacement$", "$options": "i"}, "status": {"$ne": "closed"}},
-                {"_id": 0, "preferred_date": 1},
-            ):
-                try:
-                    ed = datetime.strptime(b["preferred_date"], "%Y-%m-%d").date()
-                except (ValueError, TypeError):
-                    continue
-                if abs((ed - req_date).days) <= 3:
-                    raise HTTPException(
-                        status_code=409,
-                        detail=f"We can only take one engine job every 3 days - there is already one booked around {ed.strftime('%d %b')}. Please choose a date at least 3 days away or call us on 07348 442302.",
-                    )
+        engine_active = await db.bookings.count_documents(
+            {"service": {"$regex": "^engine replacement$", "$options": "i"}, "status": {"$ne": "closed"}}
+        )
+        if engine_active >= 1:
+            raise HTTPException(
+                status_code=409,
+                detail="We can only commit to one engine job at a time - another is already in the diary. Please call us on 07348 442302 to discuss timing.",
+            )
     if not light and half in ("morning", "afternoon"):
         capacity = int(os.environ.get("SLOT_CAPACITY", "3"))
         heavy_in = 0
@@ -453,15 +443,10 @@ async def availability(month: str = Query(..., pattern=r"^\d{4}-\d{2}$")):
         half = _half_day(b.get("preferred_time") or "")
         kind = "light" if (b.get("service") or "").strip().lower() in LIGHT_SERVICES else "heavy"
         day[half][kind] += 1
-    engine_dates: list[str] = []
-    async for b in db.bookings.find(
-        {"service": {"$regex": "^engine replacement$", "$options": "i"}, "status": {"$ne": "closed"}},
-        {"_id": 0, "preferred_date": 1},
-    ):
-        ed = (b.get("preferred_date") or "")[:10]
-        if ed:
-            engine_dates.append(ed)
-    return {"month": month, "capacity": capacity, "hours": hours, "counts": counts, "slots": slots, "engine_dates": engine_dates}
+    engine_active = await db.bookings.count_documents(
+        {"service": {"$regex": "^engine replacement$", "$options": "i"}, "status": {"$ne": "closed"}}
+    )
+    return {"month": month, "capacity": capacity, "hours": hours, "counts": counts, "slots": slots, "engine_available": engine_active == 0}
 
 
 @api_router.get("/booking/lookup")
