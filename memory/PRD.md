@@ -16,6 +16,6 @@ User additions: both saved enquiries AND email alerts; realistic placeholders fo
 - Rebrand to owner assets (2026-11-14): real REVTECH AUTOS logo (public/logo.png, mix-blend-screen on dark), palette resampled from logo (electric #0881F4, volt #21B3FA, deep hover #0053D8), brand-matched favicon, og share image.
 
 ## Backlog
-- P0: Set real OWNER_EMAIL to switch on enquiry email alerts; confirm final business phone (owner: "business number later date" - placeholder 07700 900123 stays), email and workshop address.
+- P0: Confirm final business phone (owner: "business number later date" - placeholder 07700 900123 stays), email display address and workshop address. Alert inbox live: revtechautos@hotmail.com (owner-confirmed, tested).
 - P1: Real customer reviews section fill-in; opening hours once provided; Google Business Profile link; Facebook page URL for sameAs (page exists per owner posters).
 - P2: Booking confirmation email to customer; admin enquiry notes; photo upload for damage.
