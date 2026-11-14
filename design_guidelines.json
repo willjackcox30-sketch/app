@@ -1,0 +1,114 @@
+{
+  "brand": {
+    "name": "RevTech Autos",
+    "industry": "Automotive Repair & Servicing",
+    "location": "North Somerset, UK",
+    "vibe": "Premium, High-Performance, Precision, Elite, Mechanical, Sleek, Motorsport-inspired"
+  },
+  "typography": {
+    "primary_font": "Exo 2",
+    "fallback_font": "sans-serif",
+    "description": "Exo 2 is a highly versatile, technical superfamily. To achieve the motorsport aesthetic, use the Black and Bold weights with italicization for headings (giving a forward-leaning, fast motion feel), and normal weights for body text.",
+    "rules": {
+      "h1": "text-5xl sm:text-6xl lg:text-7xl font-black italic tracking-tighter uppercase",
+      "h2": "text-4xl sm:text-5xl lg:text-6xl font-bold italic tracking-tight uppercase",
+      "h3": "text-2xl sm:text-3xl font-semibold tracking-tight",
+      "body": "text-base sm:text-lg font-normal leading-relaxed tracking-wide",
+      "overline": "text-xs sm:text-sm uppercase tracking-[0.3em] font-bold text-[#0066FF]"
+    }
+  },
+  "colors": {
+    "theme": "dark",
+    "background": {
+      "primary": "#050505",
+      "secondary": "#121212",
+      "tertiary": "#1A1A1A"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "inverse": "#000000"
+    },
+    "brand": {
+      "electric_blue": "#0066FF",
+      "electric_cyan": "#00E5FF",
+      "silver": "#E4E4E7",
+      "carbon": "#27272A",
+      "danger_red": "#FF3333"
+    }
+  },
+  "layouts": {
+    "hero_composition": "Full-height (min-h-screen) with heavily darkened cinematic background image (bg-black/70 overlay). Aggressive left-aligned typography. Right side features a sleek, geometric booking widget with sharp corners. Incorporate diagonal slants or clipping paths (e.g., clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%)) to mimic motorsport aesthetics.",
+    "bento_grid": "Used for 'Service Highlights'. grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6. Dark carbon cards (bg-zinc-900/40) with 1px silver/white-10 borders. Hover states trigger electric blue border glow and slight -translate-y-1. Span logic: 1 dominant hero card, 2 tall vertical cards, 4 square supporting cards.",
+    "marquee": "Continuous smooth scrolling band (using react-fast-marquee). Used for brand trust and services (e.g., 'MOT TESTING • ENGINE DIAGNOSTICS • PERFORMANCE TUNING • 4W ALIGNMENT'). Font: text-4xl font-bold italic, text-transparent with stroke-white/20 (WebkitTextStroke) transitioning to solid electric blue on hover.",
+    "booking_cta": "High-contrast section. Background: Electric Blue (#0066FF) with black typography. Angular, sharp geometric cuts. Button: Black background, white text, sharp corners (rounded-none), hover:bg-zinc-900.",
+    "contact_map": "Split screen layout: Left side contact details and form with minimalist inputs (border-b only, bg-transparent). Right side: Dark-themed map (grayscale/night mode map tiles) or high-contrast image of the garage."
+  },
+  "visual_enhancers": {
+    "surfaces": "Use subtle diagonal repeating linear gradients (mimicking carbon fiber) or fine noise overlays to kill digital flatness. Glassmorphism only for sticky header: backdrop-blur-xl bg-black/60 border-b border-white/10.",
+    "borders": "Sharp edges. Use rounded-none or max rounded-sm. Absolutely no bubbly or soft SaaS corners.",
+    "shadows": "Minimal drop shadows. Prefer electric-blue neon glow (shadow-[0_0_20px_rgba(0,102,255,0.4)]) on active/hover states."
+  },
+  "motion": {
+    "page_transitions": "Fast, mechanical, precise. Avoid slow, floaty fades.",
+    "hover_states": "Buttons and links should have a 'snap' feel. Use transition-all duration-150 ease-out.",
+    "scroll_effects": "Lenis smooth scrolling is highly recommended. Apply parallax effects on hero images and large background typography."
+  },
+  "components": {
+    "logo": "Original SVG mark: A sharp, geometric 'R' and 'T' interlocking, resembling a race track corner or a gear tooth. Text 'REVTECH' in black italic, 'AUTOS' tracking-widest.",
+    "navigation": "Sticky top, glassmorphic. Desktop: Logo left, Links center, 'Book Now' CTA right. Links must have an electric blue underline that scales from scale-x-0 to scale-x-100 on hover.",
+    "review_placeholder": "Grid of 3 cards. Minimalist. 5 electric-blue stars. Client name in bold, car model in silver text. Include a subtle quote icon in the background."
+  },
+  "image_urls": {
+    "hero_engine": {
+      "url": "https://images.unsplash.com/photo-1788178398600-ec5e5261a280?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwyfHxoaWdoJTIwcGVyZm9ybWFuY2UlMjBjYXIlMjBlbmdpbmUlMjBiYXl8ZW58MHx8fHwxNzk0NjIxMzgyfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Rolls Royce V12 engine bay, perfect for premium hero background."
+    },
+    "service_detailing": {
+      "url": "https://images.unsplash.com/photo-1694025900981-4437a2d09b71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwzfHxjYXIlMjBkZXRhaWxpbmclMjBnYXJhZ2V8ZW58MHx8fHwxNzk0NjIxMzgyfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Man washing sports car, use for detailing/valeting service card."
+    },
+    "service_brakes": {
+      "url": "https://images.unsplash.com/photo-1696494561430-de087dd0bd69?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwyfHxicmFrZSUyMGRpc2NzJTIwY2xvc2UlMjB1cHxlbnwwfHx8fDE3OTQ2MjEzODJ8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Close up of brake disc, use for brake repair service card."
+    },
+    "about_mechanic": {
+      "url": "https://images.unsplash.com/photo-1771491237225-01931a752f58?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwyfHxtZWNoYW5pYyUyMHdvcmtpbmclMjBvbiUyMGx1eHVyeSUyMGNhcnxlbnwwfHx8fDE3OTQ2MjEzODJ8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Mechanic working on interior, use for About Us or Team section."
+    },
+    "service_dyno": {
+      "url": "https://images.unsplash.com/photo-1539799139339-50c5fe1e2b1b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxkeW5vJTIwdHVuaW5nJTIwY2FyfGVufDB8fHx8MTc5NDYyMTM4Mnww&ixlib=rb-4.1.0&q=85",
+      "description": "White cars with open hoods in garage, use for Performance Tuning service card."
+    }
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) only where appropriate (like headers), never leaving transparent backgrounds unblurred over text.",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms.",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text.",
+    "Always use modern button styles. For this project, sharp, angular corners (rounded-none) are preferred over pill-shaped.",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap. Use Tailwind's spacing scale generously (p-8, p-12, p-16, p-24).",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories = main agent will use placeholder text which is FORBIDDEN.",
+    "All interactive and key informational elements MUST include a `data-testid` attribute to facilitate robust automated testing. Convention: kebab-case, role-based (e.g., data-testid='booking-submit-button').",
+    "Use .js files. Do not use .tsx files.",
+    "DO NOT use complete `transparent` background in header, overlays, any surface that has content under it."
+  ],
+  "accessibility": {
+    "contrast": "Ensure all text meets WCAG AA standards. Electric Blue (#0066FF) must only be used with White (#FFFFFF) text, never dark gray.",
+    "focus_states": "Custom focus rings: focus:outline-none focus:ring-2 focus:ring-electric-blue focus:ring-offset-2 focus:ring-offset-black."
+  },
+  "pages_structure": {
+    "home": "Hero -> Marquee -> Bento Services -> Why Choose Us -> Reviews -> Booking CTA -> Footer",
+    "services_index": "Hero -> Grid of 8 Services -> CTA -> Footer",
+    "service_detail_template": "Hero (Specific Service Image) -> Service Overview -> Pricing/Benefits -> Booking Form -> Footer",
+    "areas_landing_template": "Hero (Localized to North Somerset) -> Services Offered in Area -> Map/Directions -> Local Reviews -> Footer",
+    "about": "Hero -> The Garage Story -> Team -> Certifications -> Footer",
+    "contact": "Hero -> Split Contact Info & Form -> Map -> Footer"
+  }
+}

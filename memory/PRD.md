@@ -1,0 +1,19 @@
+# RevTech Autos — PRD
+
+## Original problem statement
+Build a premium automotive repair and servicing website for RevTech Autos, based in North Somerset, UK. Modern, sporty visual direction with black and electric blue palette, bold contemporary typography, crisp layouts, high-performance automotive imagery. Home page with strong booking CTA, service highlights, customer reviews, contact info; Services page covering general car servicing, engine diagnostics, mechanical repairs, brake repairs, clutch and gearbox repairs, vehicle inspections, engine replacement, trade work; About and Contact pages. Online appointment booking request form, general contact form, WhatsApp access, Google Maps section for North Somerset. Responsive, SEO-friendly, booking submissions structured to be received and managed.
+User additions: both saved enquiries AND email alerts; realistic placeholders for contact details; placeholder map pin; standard booking fields; local SEO targeting Weston-super-Mare, Clevedon, Portishead, Nailsea + wider North Somerset with per-area landing pages and dedicated SEO service pages; natural local keywords, titles, meta descriptions, structured data, internal links, booking CTAs; black/silver/electric-blue branding; do NOT invent business addresses, phone numbers, opening hours or customer reviews.
+
+## Architecture
+- React 19 (CRA/craco) + Tailwind + framer-motion + lenis + sonner; FastAPI + Motor/MongoDB; Emergent managed Resend email proxy; JWT httpOnly-cookie admin auth (bcrypt, brute-force lockout).
+- Backend: POST /api/booking, POST /api/contact, /api/admin/{login,refresh,logout,me,enquiries,PATCH status}; admin seeded from env on startup; enquiry email alerts to OWNER_EMAIL.
+- Frontend: react-router pages — Home (kinetic hero + booking widget, marquee, bento, why-us, honest review placeholders, CTA band, map strip), Services index, 8 service detail pages (template), Areas index, 5 area landing pages (template), About, Contact (forms + WhatsApp + dark-styled Google Maps embed), Booking, Admin (login + enquiries dashboard), 404.
+- SEO: per-page title/meta/canonical/OG + JSON-LD (AutoRepair, Service, FAQPage, BreadcrumbList), robots.txt, sitemap.xml, internal linking (footer + cross-links).
+
+## Done (2026-11-14)
+- All pages, forms, admin dashboard, auth, seeding, email integration (proxy verified deliverable; alerts parked on placeholder recipient), full API chain tested via curl; desktop + mobile screenshots verified.
+
+## Backlog
+- P0: Set real OWNER_EMAIL to switch on enquiry email alerts; confirm final phone/WhatsApp/email/address and swap placeholders (phone: 07700 900123 is an Ofcom fictional number).
+- P1: Real customer reviews section fill-in; opening hours once provided; Google Business Profile link.
+- P2: Booking confirmation email to customer; admin enquiry notes; photo upload for damage.
