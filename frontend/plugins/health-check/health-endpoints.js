@@ -80,7 +80,9 @@ function setupHealthEndpoints(devServer, healthPlugin) {
   });
 
   // ====================================================================
-  // GET /health/simple - Simple text response (OK/COMPILING/ERROR)
+  // GET /health/simple - Simple text 
+  // 
+  response (OK/COMPILING/ERROR)
   // ====================================================================
   devServer.app.get("/health/simple", (req, res) => {
     const webpackStatus = healthPlugin.getSimpleStatus();
