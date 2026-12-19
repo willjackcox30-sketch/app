@@ -55,7 +55,7 @@
     "scroll_effects": "Lenis smooth scrolling is highly recommended. Apply parallax effects on hero images and large background typography."
   },
   "components": {
-    "logo": "Original SVG wordmark: Lime geometric R badge with speed-line details, REVTECH in white italic, and AUTOS in lime tracking-widest.",
+    "logo": "Original SVG wordmark: Lime hexagonal car-front emblem, REVTECH in white italic, and AUTOS in lime tracking-widest.",
     "navigation": "Sticky top, glassmorphic. Desktop: Logo left, Links center, 'Book Now' CTA right. Links use a lime underline that scales from scale-x-0 to scale-x-100 on hover.",
     "review_placeholder": "Grid of 3 cards. Minimalist. 5 lime stars. Client name in bold, car model in silver text. Include a subtle quote icon in the background."
   },

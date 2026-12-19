@@ -1,8 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 100" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 104" role="img" aria-labelledby="title">
   <title id="title">RevTech Autos</title>
-  <rect x="4" y="8" width="84" height="84" rx="20" fill="#C9E88A"/>
-  <path d="M25 72V28h23c13 0 21 7 21 18 0 8-4 13-12 16l14 10H52L41 59h-2v13H25Zm14-31v7h8c5 0 8-1 8-4s-3-3-8-3h-8Z" fill="#07110D"/>
-  <path d="M11 33h9M8 50h12M11 67h9" fill="none" stroke="#07110D" stroke-linecap="round" stroke-width="3"/>
-  <text x="108" y="54" fill="#E7ECE6" font-family="Arial, Helvetica, sans-serif" font-size="40" font-style="italic" font-weight="900" letter-spacing="1">REVTECH</text>
-  <text x="111" y="79" fill="#C9E88A" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="5">AUTOS  /  NORTH SOMERSET</text>
+  <path d="M51 4 95 28v48l-44 24L7 76V28L51 4Z" fill="#C9E88A"/>
+  <path d="m25 62 6-21q2-6 8-6h24q6 0 8 6l6 21v15h-9v-7H34v7h-9V62Z" fill="#07110D"/>
+  <path d="M38 42h26l5 13H33l5-13Z" fill="#C9E88A"/>
+  <path d="M35 64h3m26 0h3" stroke="#C9E88A" stroke-linecap="round" stroke-width="5"/>
+  <path d="M19 30 25 27m-9 17 8-2m-8 19 8 2" fill="none" stroke="#07110D" stroke-linecap="round" stroke-width="2.5"/>
+  <text x="118" y="57" fill="#E7ECE6" font-family="Arial, Helvetica, sans-serif" font-size="43" font-style="italic" font-weight="900" letter-spacing="1.5">REVTECH</text>
+  <path d="M120 68h41" stroke="#C9E88A" stroke-width="3"/>
+  <text x="172" y="82" fill="#C9E88A" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="5">AUTOS</text>
 </svg>
