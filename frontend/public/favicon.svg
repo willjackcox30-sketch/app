@@ -1,16 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#000000"/>
-  <circle cx="15" cy="15" r="13" fill="none" stroke="#9AA3AC" stroke-width="4.5" stroke-dasharray="5 5.2" opacity="0.9"/>
-  <path d="M7 41 C 19 22, 42 20, 58 33" fill="none" stroke="url(#silver)" stroke-width="6" stroke-linecap="round"/>
-  <path d="M11 51 C 25 38, 44 38, 58 47" fill="none" stroke="url(#blue)" stroke-width="5" stroke-linecap="round"/>
-  <defs>
-    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F4F6F8"/>
-      <stop offset="1" stop-color="#8E979F"/>
-    </linearGradient>
-    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#21B3FA"/>
-      <stop offset="1" stop-color="#0881F4"/>
-    </linearGradient>
-  </defs>
+  <rect width="64" height="64" rx="14" fill="#07110D"/>
+  <path d="M16 45V19h14c9 0 14 4 14 12 0 5-2 8-7 10l9 12H34l-7-10h-2v10h-9Zm9-19v9h5c3 0 5-1 5-4s-2-5-5-5h-5Z" fill="#C9E88A"/>
+  <path d="M5 25h8M3 32h10M5 39h8" stroke="#E7ECE6" stroke-width="2.5" stroke-linecap="round"/>
 </svg>

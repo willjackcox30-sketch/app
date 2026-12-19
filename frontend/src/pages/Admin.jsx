@@ -82,7 +82,7 @@ function LoginView({ onLogin }) {
             type="submit"
             disabled={loading}
             data-testid="admin-login-submit-button"
-            className="flex items-center justify-center gap-2 bg-electric px-6 py-3.5 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8] disabled:opacity-60"
+            className="flex items-center justify-center gap-2 bg-electric px-6 py-3.5 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#3D6241] disabled:opacity-60"
           >
             {loading ? <Loader2 size={16} className="animate-spin" /> : null}
             Sign in
@@ -355,7 +355,7 @@ export default function Admin() {
               type="submit"
               disabled={pwLoading}
               data-testid="admin-password-submit-button"
-              className="flex items-center gap-2 bg-electric px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8] disabled:opacity-60"
+              className="flex items-center gap-2 bg-electric px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#3D6241] disabled:opacity-60"
             >
               {pwLoading ? <Loader2 size={13} className="animate-spin" /> : <KeyRound size={13} />} Update
             </button>

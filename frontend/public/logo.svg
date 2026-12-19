@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 100" role="img" aria-labelledby="title">
+  <title id="title">RevTech Autos</title>
+  <rect x="4" y="8" width="84" height="84" rx="20" fill="#C9E88A"/>
+  <path d="M25 72V28h23c13 0 21 7 21 18 0 8-4 13-12 16l14 10H52L41 59h-2v13H25Zm14-31v7h8c5 0 8-1 8-4s-3-3-8-3h-8Z" fill="#07110D"/>
+  <path d="M11 33h9M8 50h12M11 67h9" fill="none" stroke="#07110D" stroke-linecap="round" stroke-width="3"/>
+  <text x="108" y="54" fill="#E7ECE6" font-family="Arial, Helvetica, sans-serif" font-size="40" font-style="italic" font-weight="900" letter-spacing="1">REVTECH</text>
+  <text x="111" y="79" fill="#C9E88A" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="5">AUTOS  /  NORTH SOMERSET</text>
+</svg>

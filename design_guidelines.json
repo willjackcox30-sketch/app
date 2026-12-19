@@ -14,40 +14,40 @@
       "h2": "text-4xl sm:text-5xl lg:text-6xl font-bold italic tracking-tight uppercase",
       "h3": "text-2xl sm:text-3xl font-semibold tracking-tight",
       "body": "text-base sm:text-lg font-normal leading-relaxed tracking-wide",
-      "overline": "text-xs sm:text-sm uppercase tracking-[0.3em] font-bold text-[#0066FF]"
+      "overline": "text-xs sm:text-sm uppercase tracking-[0.3em] font-bold text-volt"
     }
   },
   "colors": {
-    "theme": "dark",
+    "theme": "deep forest green with lime accents",
     "background": {
-      "primary": "#050505",
-      "secondary": "#121212",
-      "tertiary": "#1A1A1A"
+      "primary": "#07110D",
+      "secondary": "#0F1B15",
+      "tertiary": "#19271F"
     },
     "text": {
       "primary": "#FFFFFF",
-      "secondary": "#A1A1AA",
-      "inverse": "#000000"
+      "secondary": "#A8B3AA",
+      "inverse": "#07110D"
     },
     "brand": {
-      "electric_blue": "#0066FF",
-      "electric_cyan": "#00E5FF",
-      "silver": "#E4E4E7",
-      "carbon": "#27272A",
+      "racing_green": "#497447",
+      "lime": "#C9E88A",
+      "silver": "#E7ECE6",
+      "carbon": "#2D3C31",
       "danger_red": "#FF3333"
     }
   },
   "layouts": {
     "hero_composition": "Full-height (min-h-screen) with heavily darkened cinematic background image (bg-black/70 overlay). Aggressive left-aligned typography. Right side features a sleek, geometric booking widget with sharp corners. Incorporate diagonal slants or clipping paths (e.g., clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%)) to mimic motorsport aesthetics.",
-    "bento_grid": "Used for 'Service Highlights'. grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6. Dark carbon cards (bg-zinc-900/40) with 1px silver/white-10 borders. Hover states trigger electric blue border glow and slight -translate-y-1. Span logic: 1 dominant hero card, 2 tall vertical cards, 4 square supporting cards.",
-    "marquee": "Continuous smooth scrolling band (using react-fast-marquee). Used for brand trust and services (e.g., 'MOT TESTING • ENGINE DIAGNOSTICS • PERFORMANCE TUNING • 4W ALIGNMENT'). Font: text-4xl font-bold italic, text-transparent with stroke-white/20 (WebkitTextStroke) transitioning to solid electric blue on hover.",
-    "booking_cta": "High-contrast section. Background: Electric Blue (#0066FF) with black typography. Angular, sharp geometric cuts. Button: Black background, white text, sharp corners (rounded-none), hover:bg-zinc-900.",
+    "bento_grid": "Used for 'Service Highlights'. grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6. Deep forest cards with 1px silver/white-10 borders. Hover states trigger lime border glow and slight -translate-y-1. Span logic: 1 dominant hero card, 2 tall vertical cards, 4 square supporting cards.",
+    "marquee": "Continuous smooth scrolling band (using react-fast-marquee). Used for brand trust and services (e.g., 'MOT TESTING • ENGINE DIAGNOSTICS • PERFORMANCE TUNING • 4W ALIGNMENT'). Font: text-4xl font-bold italic, text-transparent with stroke-white/20 (WebkitTextStroke) transitioning to lime on hover.",
+    "booking_cta": "High-contrast section. Background: lime (#C9E88A) with deep forest typography. Angular, sharp geometric cuts. Button: deep forest background, white text, sharp corners (rounded-none).",
     "contact_map": "Split screen layout: Left side contact details and form with minimalist inputs (border-b only, bg-transparent). Right side: Dark-themed map (grayscale/night mode map tiles) or high-contrast image of the garage."
   },
   "visual_enhancers": {
     "surfaces": "Use subtle diagonal repeating linear gradients (mimicking carbon fiber) or fine noise overlays to kill digital flatness. Glassmorphism only for sticky header: backdrop-blur-xl bg-black/60 border-b border-white/10.",
     "borders": "Sharp edges. Use rounded-none or max rounded-sm. Absolutely no bubbly or soft SaaS corners.",
-    "shadows": "Minimal drop shadows. Prefer electric-blue neon glow (shadow-[0_0_20px_rgba(0,102,255,0.4)]) on active/hover states."
+    "shadows": "Minimal drop shadows. Prefer a restrained lime glow (shadow-[0_0_20px_rgba(201,232,138,0.18)]) on active/hover states."
   },
   "motion": {
     "page_transitions": "Fast, mechanical, precise. Avoid slow, floaty fades.",
@@ -55,9 +55,9 @@
     "scroll_effects": "Lenis smooth scrolling is highly recommended. Apply parallax effects on hero images and large background typography."
   },
   "components": {
-    "logo": "Original SVG mark: A sharp, geometric 'R' and 'T' interlocking, resembling a race track corner or a gear tooth. Text 'REVTECH' in black italic, 'AUTOS' tracking-widest.",
-    "navigation": "Sticky top, glassmorphic. Desktop: Logo left, Links center, 'Book Now' CTA right. Links must have an electric blue underline that scales from scale-x-0 to scale-x-100 on hover.",
-    "review_placeholder": "Grid of 3 cards. Minimalist. 5 electric-blue stars. Client name in bold, car model in silver text. Include a subtle quote icon in the background."
+    "logo": "Original SVG wordmark: Lime geometric R badge with speed-line details, REVTECH in white italic, and AUTOS in lime tracking-widest.",
+    "navigation": "Sticky top, glassmorphic. Desktop: Logo left, Links center, 'Book Now' CTA right. Links use a lime underline that scales from scale-x-0 to scale-x-100 on hover.",
+    "review_placeholder": "Grid of 3 cards. Minimalist. 5 lime stars. Client name in bold, car model in silver text. Include a subtle quote icon in the background."
   },
   "image_urls": {
     "hero_engine": {
@@ -100,8 +100,8 @@
     "DO NOT use complete `transparent` background in header, overlays, any surface that has content under it."
   ],
   "accessibility": {
-    "contrast": "Ensure all text meets WCAG AA standards. Electric Blue (#0066FF) must only be used with White (#FFFFFF) text, never dark gray.",
-    "focus_states": "Custom focus rings: focus:outline-none focus:ring-2 focus:ring-electric-blue focus:ring-offset-2 focus:ring-offset-black."
+    "contrast": "Ensure all text meets WCAG AA standards. Racing green (#497447) is paired with white text, and lime (#C9E88A) with deep forest text.",
+    "focus_states": "Custom focus rings: focus:outline-none focus:ring-2 focus:ring-electric focus:ring-offset-2 focus:ring-offset-night."
   },
   "pages_structure": {
     "home": "Hero -> Marquee -> Bento Services -> Why Choose Us -> Reviews -> Booking CTA -> Footer",

@@ -2,17 +2,16 @@
   "name": "RevTech Autos - Bookings & Diary",
   "short_name": "RevTech",
   "description": "Manage RevTech Autos bookings, enquiries and the workshop diary. Premium car servicing and repairs across North Somerset.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#050505",
+  "background_color": "#07110D",
+  "theme_color": "#07110D",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "Admin dashboard", "url": "/admin" },
-    { "name": "Book a service", "url": "/booking" }
+    { "name": "Admin dashboard", "url": "./admin" },
+    { "name": "Book a service", "url": "./booking" }
   ]
 }

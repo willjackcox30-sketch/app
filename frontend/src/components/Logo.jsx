@@ -1,6 +1,6 @@
 const Logo = ({ className = "", imgClass = "h-14 sm:h-16" }) => (
   <img
-    src="/logo.png"
+    src={`${process.env.PUBLIC_URL}/logo.svg`}
     alt="RevTech Autos — Mechanical Repairs, Diagnostics, Servicing"
     className={`${imgClass} w-auto mix-blend-screen select-none ${className}`}
     draggable="false"
@@ -15,15 +15,15 @@ export const LogoMark = ({ className = "h-9 w-9" }) => (
         fill="url(#rt-grad)"
       />
     </g>
-    <g fill="none" stroke="#0881F4" strokeWidth="3.4" strokeLinecap="square">
+    <g fill="none" stroke="#C9E88A" strokeWidth="3.4" strokeLinecap="square">
       <path d="M9 20 h10" />
       <path d="M6 28 h13" />
       <path d="M9 36 h10" />
     </g>
     <defs>
       <linearGradient id="rt-grad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#21B3FA" />
-        <stop offset="1" stopColor="#0881F4" />
+        <stop offset="0" stopColor="#E0F5AC" />
+        <stop offset="1" stopColor="#C9E88A" />
       </linearGradient>
     </defs>
   </svg>

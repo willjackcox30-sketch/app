@@ -63,7 +63,7 @@ export default function BookingLookup() {
           type="submit"
           disabled={loading}
           data-testid="lookup-submit-button"
-          className="flex items-center justify-center gap-2 bg-electric px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8] disabled:opacity-60"
+          className="flex items-center justify-center gap-2 bg-electric px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#3D6241] disabled:opacity-60"
         >
           {loading ? <Loader2 size={14} className="animate-spin" /> : <CalendarCheck size={14} />}
           Check

@@ -9,14 +9,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        night: "#050505",
-        carbon: "#121212",
-        steel: "#1A1A1A",
-        edge: "#27272A",
-        electric: "#0881F4",
-        volt: "#21B3FA",
-        silver: "#E4E4E7",
-        smoketext: "#A1A1AA",
+        night: "#07110D",
+        carbon: "#0F1B15",
+        steel: "#19271F",
+        edge: "#2D3C31",
+        electric: "#497447",
+        volt: "#C9E88A",
+        silver: "#E7ECE6",
+        smoketext: "#A8B3AA",
       },
       fontFamily: {
         display: ['"Exo 2"', 'sans-serif'],

@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "sonner";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { SERVICES } from "../data/services";
+import { SITE } from "../data/site";
 import BookingLookup from "./BookingLookup";
 
 const LIGHT_SERVICES = ["Vehicle Inspections", "Engine Diagnostics"];
@@ -185,7 +186,7 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         </select>
         {!engineAvailable && (
           <p className="text-xs font-bold text-amber-300" data-testid="booking-engine-note">
-            We can only take one engine job at a time - the diary is committed. Call 07348 442302 to discuss timing.
+            We can only take one engine job at a time - the diary is committed. Call {SITE.phoneDisplay} to discuss timing.
           </p>
         )}
       </div>
@@ -252,7 +253,7 @@ export default function BookingForm({ defaultService = "", dark = false }) {
         type="submit"
         disabled={loading}
         data-testid="booking-submit-button"
-        className="group relative flex items-center justify-center gap-2 bg-electric px-6 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8] disabled:cursor-not-allowed disabled:opacity-60"
+        className="group relative flex items-center justify-center gap-2 bg-electric px-6 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#3D6241] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
         {loading ? "Sending request..." : "Request appointment"}

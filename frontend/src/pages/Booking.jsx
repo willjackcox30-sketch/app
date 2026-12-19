@@ -46,7 +46,7 @@ export default function Booking() {
                 <a
                   href={SITE.phoneHref}
                   data-testid="booking-page-phone-button"
-                  className="flex flex-1 items-center justify-center gap-2.5 bg-electric px-6 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8]"
+                  className="flex flex-1 items-center justify-center gap-2.5 bg-electric px-6 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#3D6241]"
                 >
                   <Phone size={16} /> Call {SITE.phoneDisplay}
                 </a>

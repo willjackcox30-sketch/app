@@ -84,7 +84,7 @@ export default function ContactForm() {
         type="submit"
         disabled={loading}
         data-testid="contact-submit-button"
-        className="flex items-center justify-center gap-2 border border-electric bg-electric px-6 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8] disabled:opacity-60"
+        className="flex items-center justify-center gap-2 border border-electric bg-electric px-6 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#3D6241] disabled:opacity-60"
       >
         {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
         {loading ? "Sending..." : "Send message"}

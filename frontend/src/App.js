@@ -86,9 +86,14 @@ function SiteLayout() {
 }
 
 function App() {
+  const basename =
+    process.env.NODE_ENV === "production" && process.env.PUBLIC_URL
+      ? new URL(process.env.PUBLIC_URL, window.location.origin).pathname.replace(/\/$/, "")
+      : undefined;
+
   return (
     <ErrorBoundary>
-      <BrowserRouter>
+      <BrowserRouter basename={basename}>
         <SmoothScroll />
         <ScrollToTop />
         <Routes>

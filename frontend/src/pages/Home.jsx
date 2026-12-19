@@ -138,7 +138,7 @@ export default function Home() {
                   e.preventDefault();
                   window.__lenis ? window.__lenis.scrollTo("#book") : document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="bg-electric px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8]"
+                className="bg-electric px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#3D6241]"
               >
                 Book your slot
               </a>
@@ -291,7 +291,7 @@ export default function Home() {
       </section>
 
       {/* ---------- CTA BAND ---------- */}
-      <section className="diagonal-cut bg-electric text-black">
+      <section       className="diagonal-cut bg-volt text-night">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-24 lg:flex-row lg:items-center lg:px-8">
           <Reveal>
             <h2 className="max-w-2xl text-4xl font-black italic uppercase leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">

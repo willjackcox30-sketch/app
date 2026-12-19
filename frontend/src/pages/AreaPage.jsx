@@ -77,7 +77,7 @@ export default function AreaPage() {
               <Link
                 to="/booking"
                 data-testid={`area-book-button-${area.slug}`}
-                className="bg-electric px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8]"
+                className="bg-electric px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#3D6241]"
               >
                 Book online
               </Link>

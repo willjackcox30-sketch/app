@@ -1,7 +1,7 @@
 {
   "name": "frontend",
   "version": "0.1.0",
-  "homepage": ".",
+  "homepage": "https://willjackcox30-sketch.github.io/app",
   "private": true,
   "dependencies": {
     "@hookform/resolvers": "5.0.1",

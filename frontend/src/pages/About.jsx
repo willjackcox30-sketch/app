@@ -124,7 +124,7 @@ export default function About() {
             <Link
               to="/booking"
               data-testid="about-cta-button"
-              className="group inline-flex items-center gap-2 bg-electric px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#0053D8]"
+              className="group inline-flex items-center gap-2 bg-electric px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:bg-[#3D6241]"
             >
               Book your car in
               <ChevronRight size={16} className="transition-transform duration-150 group-hover:translate-x-1" />
